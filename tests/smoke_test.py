@@ -134,10 +134,31 @@ async def run_size(browser, name, w, h):
         pdf = await (await dl.value).path()
         head = open(pdf, "rb").read(5)
         check(head == b"%PDF-", f"Save as PDF downloads a PDF file ({(await dl.value).suggested_filename})")
+        xp1 = await pg.evaluate("progress().xp")
+        await pg.click("#casesave")
+        saved = await pg.locator(".saved").count(); empty = await pg.input_value("#casetxt") == ""
+        xp2 = await pg.evaluate("progress().xp")
+        check(saved == 1 and empty and xp2 == xp1, f"Save & start new case: 1 saved case, empty box, XP kept ({xp1} → {xp2})")
+        await pg.fill("#casetxt", "A 24-year-old primigravida at 39 weeks in early labour, cervix 3 cm, intact membranes.")
+        await pg.dispatch_event("#casetxt", "input")
+        xp3 = await pg.evaluate("progress().xp")
+        check(xp3 == xp2 + 15, f"a second case in the same activity earns XP too ({xp2} → {xp3})")
+        async with pg.expect_download() as dl:
+            await pg.locator("[data-cpdf]").first.click()
+        check(open(await (await dl.value).path(), "rb").read(5) == b"%PDF-", "a saved case can be downloaded as PDF")
         await pg.click("#viewsheet"); await pg.wait_for_selector("#sheetpdf")
         labels = [t.strip().lower() for t in await pg.locator(".sheet label").all_inner_texts()]
         check(not any(l == "name" or l.endswith("– name") for l in labels), "clinical sheet has no patient or husband name field")
         check(await pg.locator("#sheetprint").count() == 1 and await pg.locator("#sheetpdf").count() == 1, "clinical sheet has separate Print and Save as PDF buttons")
+        x0 = await pg.evaluate("progress().xp")
+        for k, v in [("0.1", "31"), ("0.2", "Nurse"), ("1.0", "Bleeding after menopause"), ("0.3", "Married"), ("0.5", "Giza")]:
+            await pg.fill(f'[data-sk="{k}"]', v)
+        x1 = await pg.evaluate("progress().xp")
+        await pg.click("#sheetsave"); await pg.wait_for_selector("#sheetsave")
+        x2 = await pg.evaluate("progress().xp")
+        blank = await pg.input_value('[data-sk="0.1"]') == ""
+        check(x1 == x0 + 15 and x2 == x1 and blank and await pg.locator(".saved").count() == 1,
+              f"Save & start new sheet: +15 XP kept ({x0} → {x1} → {x2}), blank sheet, 1 saved sheet")
         await pg.click("#backBtn"); await pg.click("#backBtn"); await pg.wait_for_selector("table.sched")
         await pg.evaluate("S.open={}")
 

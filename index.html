@@ -80,8 +80,34 @@ body.onwelcome main{position:relative;z-index:1}
 [data-theme=light] body.onwelcome{background:var(--bg);color:var(--ink)}
 [data-theme=light] body.onwelcome .note{color:var(--muted);text-shadow:none}
 [data-theme=light] .welcome .btn{box-shadow:0 6px 20px rgba(163,81,104,.28)}
-[data-theme=light] #obgynie-splash .obg-haze{filter:brightness(1.75) saturate(.55);mix-blend-mode:multiply}
-[data-theme=light] #obgynie-splash .obg-glow{filter:brightness(1.45) saturate(.8);mix-blend-mode:multiply}
+/* haze and glow colours pre-mixed with the cream background (= brightness + saturate + multiply blend, but with no per-frame filter cost) */
+[data-theme=light] #obg-h0 stop{stop-color:#f6ede4}
+[data-theme=light] #obg-h1 stop{stop-color:#f6ede4}
+[data-theme=light] #obg-h2 stop{stop-color:#efdbde}
+[data-theme=light] #obg-h3 stop{stop-color:#f5ebe3}
+[data-theme=light] #obg-h4 stop{stop-color:#f3e6e2}
+[data-theme=light] #obg-h5 stop{stop-color:#f3e5e1}
+[data-theme=light] #obg-h6 stop{stop-color:#e4bfd4}
+[data-theme=light] #obg-h7 stop{stop-color:#bb6e89}
+[data-theme=light] #obg-h8 stop{stop-color:#deafce}
+[data-theme=light] #obg-h9 stop{stop-color:#b33f97}
+[data-theme=light] #obg-h10 stop{stop-color:#f4e8e2}
+[data-theme=light] #obg-h11 stop{stop-color:#b95384}
+[data-theme=light] #obg-h12 stop{stop-color:#d79dc7}
+[data-theme=light] #obg-h13 stop{stop-color:#cd85a0}
+[data-theme=light] #obg-h14 stop{stop-color:#f6ede4}
+[data-theme=light] #obg-h15 stop{stop-color:#f6ede4}
+[data-theme=light] #obg-h16 stop{stop-color:#f6ede4}
+[data-theme=light] #obg-h17 stop{stop-color:#e5c0d2}
+[data-theme=light] #obg-h18 stop{stop-color:#d28ebe}
+[data-theme=light] #obg-h19 stop{stop-color:#ebd1da}
+[data-theme=light] #obg-h20 stop{stop-color:#ebd0da}
+[data-theme=light] #obg-h21 stop{stop-color:#ab315d}
+[data-theme=light] #obg-h22 stop{stop-color:#dba7ba}
+[data-theme=light] #obg-h23 stop{stop-color:#f6ede4}
+[data-theme=light] #obg-h24 stop{stop-color:#f6ede4}
+[data-theme=light] #obg-h25 stop{stop-color:#f6ede4}
+[data-theme=light] #obgynie-splash .obg-glow{background:radial-gradient(closest-side,rgba(239,191,213,0.95),rgba(233,155,185,0.62) 38%,rgba(217,106,139,0.22) 72%,rgba(191,87,120,0))}
 [data-theme=light] #obgynie-splash .obg-stars path[fill="#fbadbf"]{fill:#e08aa4}
 [data-theme=light] #obgynie-splash #obg-logo path[fill="#f9a3b5"],[data-theme=light] #obgynie-splash #obg-logo path[fill="#f8a0b5"]{fill:#ec8ba6}
 .tag{max-width:520px;color:var(--muted)}
@@ -101,6 +127,9 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--primary);border-
 .bar.at i{background:linear-gradient(90deg,#8fb0d0,var(--navy))}
 .act{position:relative}
 .act.att::after{content:"✓";position:absolute;top:2px;right:2px;width:15px;height:15px;border-radius:50%;background:#fff;color:#3d7350;font-size:10px;line-height:15px;font-weight:800;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.saved{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--card)}
+.saved .note{margin:4px 0 8px}
+.saved .row{gap:6px}
 .attrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .attb{border:1.5px solid rgba(255,255,255,.85);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:13.5px}
 .attb.on{background:#fff;color:#3d7350;border-color:#fff}
@@ -215,7 +244,7 @@ ul.todo input{width:20px;height:20px;margin-top:3px;accent-color:var(--primary)}
 @keyframes obg-twinkle{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.58) rotate(8deg);opacity:.4}}
 @media (prefers-reduced-motion:reduce){.obg-star.obg-on .obg-tw{animation:none}}
 </style>
-<div id="obgynie-splash" class="obg-splash" role="img" aria-label="Obgynie. Your magical OBGYN rotation guide!">
+<div id="obgynie-splash" class="obg-splash" data-autoplay="false" role="img" aria-label="Obgynie. Your magical OBGYN rotation guide!">
 <svg class="obg-haze" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><radialGradient id="obg-h0"><stop offset="0.0" stop-color="#f1edad" stop-opacity="0.724"/><stop offset="0.1" stop-color="#f1edad" stop-opacity="0.692"/><stop offset="0.2" stop-color="#f1edad" stop-opacity="0.605"/><stop offset="0.3" stop-color="#f1edad" stop-opacity="0.483"/><stop offset="0.4" stop-color="#f1edad" stop-opacity="0.352"/><stop offset="0.5" stop-color="#f1edad" stop-opacity="0.235"/><stop offset="0.6" stop-color="#f1edad" stop-opacity="0.143"/><stop offset="0.7" stop-color="#f1edad" stop-opacity="0.080"/><stop offset="0.8" stop-color="#f1edad" stop-opacity="0.041"/><stop offset="0.9" stop-color="#f1edad" stop-opacity="0.019"/><stop offset="1.0" stop-color="#f1edad" stop-opacity="0.000"/></radialGradient><radialGradient id="obg-h1"><stop offset="0.0" stop-color="#efb1b7" stop-opacity="0.938"/><stop offset="0.1" stop-color="#efb1b7" stop-opacity="0.897"/><stop offset="0.2" stop-color="#efb1b7" stop-opacity="0.784"/><stop offset="0.3" stop-color="#efb1b7" stop-opacity="0.626"/><stop offset="0.4" stop-color="#efb1b7" stop-opacity="0.457"/><stop offset="0.5" stop-color="#efb1b7" stop-opacity="0.305"/><stop offset="0.6" stop-color="#efb1b7" stop-opacity="0.186"/><stop offset="0.7" stop-color="#efb1b7" stop-opacity="0.103"/><stop offset="0.8" stop-color="#efb1b7" stop-opacity="0.053"/><stop offset="0.9" stop-color="#efb1b7" stop-opacity="0.024"/><stop offset="1.0" stop-color="#efb1b7" stop-opacity="0.000"/></radialGradient><radialGradient id="obg-h2"><stop offset="0.0" stop-color="#f085a8" stop-opacity="0.919"/><stop offset="0.1" stop-color="#f085a8" stop-opacity="0.879"/><stop offset="0.2" stop-color="#f085a8" stop-opacity="0.768"/><stop offset="0.3" stop-color="#f085a8" stop-opacity="0.613"/><stop offset="0.4" stop-color="#f085a8" stop-opacity="0.447"/><stop offset="0.5" stop-color="#f085a8" stop-opacity="0.298"/><stop offset="0.6" stop-color="#f085a8" stop-opacity="0.182"/><stop offset="0.7" stop-color="#f085a8" stop-opacity="0.101"/><stop offset="0.8" stop-color="#f085a8" stop-opacity="0.052"/><stop offset="0.9" stop-color="#f085a8" stop-opacity="0.024"/><stop offset="1.0" stop-color="#f085a8" stop-opacity="0.000"/></radialGradient><radialGradient id="obg-h3"><stop offset="0.0" stop-color="#f390b2" stop-opacity="0.891"/><stop offset="0.1" stop-color="#f390b2" stop-opacity="0.852"/><stop offset="0.2" stop-color="#f390b2" stop-opacity="0.744"/><stop offset="0.3" stop-color="#f390b2" stop-opacity="0.594"/><stop offset="0.4" stop-color="#f390b2" stop-opacity="0.434"/><stop offset="0.5" stop-color="#f390b2" stop-opacity="0.289"/><stop offset="0.6" stop-color="#f390b2" stop-opacity="0.176"/><stop offset="0.7" stop-color="#f390b2" stop-opacity="0.098"/><stop offset="0.8" stop-color="#f390b2" stop-opacity="0.050"/><stop offset="0.9" stop-color="#f390b2" stop-opacity="0.023"/><stop offset="1.0" stop-color="#f390b2" stop-opacity="0.000"/></radialGradient><radialGradient id="obg-h4"><stop offset="0.0" stop-color="#cb8d9f" stop-opacity="0.886"/><stop offset="0.1" stop-color="#cb8d9f" stop-opacity="0.847"/><stop offset="0.2" stop-color="#cb8d9f" stop-opacity="0.740"/><stop offset="0.3" stop-color="#cb8d9f" stop-opacity="0.591"/><stop offset="0.4" stop-color="#cb8d9f" stop-opacity="0.431"/><stop offset="0.5" stop-color="#cb8d9f" stop-opacity="0.288"/><stop offset="0.6" stop-color="#cb8d9f" stop-opacity="0.175"/><stop offset="0.7" stop-color="#cb8d9f" stop-opacity="0.098"/><stop offset="0.8" stop-color="#cb8d9f" stop-opacity="0.050"/><stop offset="0.9" stop-color="#cb8d9f" stop-opacity="0.023"/><stop offset="1.0" stop-color="#cb8d9f" stop-opacity="0.000"/></radialGradient><radialGradient id="obg-h5"><stop offset="0.0" stop-color="#c08cad" stop-opacity="0.430"/><stop offset="0.1" stop-color="#c08cad" stop-opacity="0.411"/><stop offset="0.2" stop-color="#c08cad" stop-opacity="0.359"/><stop offset="0.3" stop-color="#c08cad" stop-opacity="0.287"/><stop offset="0.4" stop-color="#c08cad" stop-opacity="0.209"/><stop offset="0.5" stop-color="#c08cad" stop-opacity="0.140"/><stop offset="0.6" stop-color="#c08cad" stop-opacity="0.085"/><stop offset="0.7" stop-color="#c08cad" stop-opacity="0.047"/><stop offset="0.8" stop-color="#c08cad" stop-opacity="0.024"/><stop offset="0.9" stop-color="#c08cad" stop-opacity="0.011"/><stop offset="1.0" stop-color="#c08cad" stop-opacity="0.000"/></radialGradient><radialGradient id="obg-h6"><stop offset="0.0" stop-color="#ef71a0" stop-opacity="0.867"/><stop offset="0.1" stop-color="#ef71a0" stop-opacity="0.829"/><stop offset="0.2" stop-color="#ef71a0" stop-opacity="0.724"/><stop offset="0.3" stop-color="#ef71a0" stop-opacity="0.578"/><stop offset="0.4" stop-color="#ef71a0" stop-opacity="0.422"/><stop offset="0.5" stop-color="#ef71a0" stop-opacity="0.282"/><stop offset="0.6" stop-color="#ef71a0" stop-opacity="0.172"/><stop offset="0.7" stop-color="#ef71a0" stop-opacity="0.096"/><stop offset="0.8" stop-color="#ef71a0" stop-opacity="0.049"/><stop offset="0.9" stop-color="#ef71a0" stop-opacity="0.023"/><stop offset="1.0" stop-color="#ef71a0" stop-opacity="0.000"/></radialGradient><radialGradient id="obg-h7"><stop offset="0.0" stop-color="#893b5f" stop-opacity="0.887"/><stop offset="0.1" stop-color="#893b5f" stop-opacity="0.848"/><stop offset="0.2" stop-color="#893b5f" stop-opacity="0.741"/><stop offset="0.3" stop-color="#893b5f" stop-opacity="0.592"/><stop offset="0.4" stop-color="#893b5f" stop-opacity="0.432"/><stop offset="0.5" stop-color="#893b5f" stop-opacity="0.288"/><stop offset="0.6" stop-color="#893b5f" stop-opacity="0.176"/><stop offset="0.7" stop-color="#893b5f" stop-opacity="0.098"/><stop offset="0.8" stop-color="#893b5f" stop-opacity="0.050"/><stop offset="0.9" stop-color="#893b5f" stop-opacity="0.023"/><stop offset="1.0" stop-color="#893b5f" stop-opacity="0.000"/></radialGradient><radialGradient id="obg-h8"><stop offset="0.0" stop-color="#ee669f" stop-opacity="0.670"/><stop offset="0.1" stop-color="#ee669f" stop-opacity="0.641"/><stop offset="0.2" stop-color="#ee669f" stop-opacity="0.560"/><stop offset="0.3" stop-color="#ee669f" stop-opacity="0.447"/><stop offset="0.4" stop-color="#ee669f" stop-opacity="0.326"/><stop offset="0.5" stop-color="#ee669f" stop-opacity="0.218"/><stop offset="0.6" stop-color="#ee669f" stop-opacity="0.133"/><stop offset="0.7" stop-color="#ee669f" stop-opacity="0.074"/><stop offset="0.8" stop-color="#ee669f" stop-opacity="0.038"/><stop offset="0.9" stop-color="#ee669f" stop-opacity="0.017"/><stop offset="1.0" stop-color="#ee669f" stop-opacity="0.000"/></radialGradient><radialGradient id="obg-h9"><stop offset="0.0" stop-color="#e21880" stop-opacity="0.662"/><stop offset="0.1" stop-color="#e21880" stop-opacity="0.633"/><stop offset="0.2" stop-color="#e21880" stop-opacity="0.553"/><stop offset="0.3" stop-color="#e21880" stop-opacity="0.442"/><stop offset="0.4" stop-color="#e21880" stop-opacity="0.322"/><stop offset="0.5" stop-color="#e21880" stop-opacity="0.215"/><stop offset="0.6" stop-color="#e21880" stop-opacity="0.131"/><stop offset="0.7" stop-color="#e21880" stop-opacity="0.073"/><stop offset="0.8" stop-color="#e21880" stop-opacity="0.037"/><stop offset="0.9" stop-color="#e21880" stop-opacity="0.017"/><stop offset="1.0" stop-color="#e21880" stop-opacity="0.000"/></radialGradient><radialGradient id="obg-h10"><stop offset="0.0" stop-color="#e28e9d" stop-opacity="0.721"/><stop offset="0.1" stop-color="#e28e9d" stop-opacity="0.689"/><stop offset="0.2" stop-color="#e28e9d" stop-opacity="0.602"/><stop offset="0.3" stop-color="#e28e9d" stop-opacity="0.481"/><stop offset="0.4" stop-color="#e28e9d" stop-opacity="0.351"/><stop offset="0.5" stop-color="#e28e9d" stop-opacity="0.234"/><stop offset="0.6" stop-color="#e28e9d" stop-opacity="0.143"/><stop offset="0.7" stop-color="#e28e9d" stop-opacity="0.080"/><stop offset="0.8" stop-color="#e28e9d" stop-opacity="0.040"/><stop offset="0.9" stop-color="#e28e9d" stop-opacity="0.019"/><stop offset="1.0" stop-color="#e28e9d" stop-opacity="0.000"/></radialGradient><radialGradient id="obg-h11"><stop offset="0.0" stop-color="#f12763" stop-opacity="0.112"/><stop offset="0.1" stop-color="#f12763" stop-opacity="0.107"/><stop offset="0.2" stop-color="#f12763" stop-opacity="0.094"/><stop offset="0.3" stop-color="#f12763" stop-opacity="0.075"/><stop offset="0.4" stop-color="#f12763" stop-opacity="0.055"/><stop offset="0.5" stop-color="#f12763" stop-opacity="0.036"/><stop offset="0.6" stop-color="#f12763" stop-opacity="0.022"/><stop offset="0.7" stop-color="#f12763" stop-opacity="0.012"/><stop offset="0.8" stop-color="#f12763" stop-opacity="0.006"/><stop offset="0.9" stop-color="#f12763" stop-opacity="0.003"/><stop offset="1.0" stop-color="#f12763" stop-opacity="0.000"/></radialGradient><radialGradient id="obg-h12"><stop offset="0.0" stop-color="#f35992" stop-opacity="0.518"/><stop offset="0.1" stop-color="#f35992" stop-opacity="0.495"/><stop offset="0.2" stop-color="#f35992" stop-opacity="0.433"/><stop offset="0.3" stop-color="#f35992" stop-opacity="0.346"/><stop offset="0.4" stop-color="#f35992" stop-opacity="0.252"/><stop offset="0.5" stop-color="#f35992" stop-opacity="0.168"/><stop offset="0.6" stop-color="#f35992" stop-opacity="0.103"/><stop offset="0.7" stop-color="#f35992" stop-opacity="0.057"/><stop offset="0.8" stop-color="#f35992" stop-opacity="0.029"/><stop offset="0.9" stop-color="#f35992" stop-opacity="0.014"/><stop offset="1.0" stop-color="#f35992" stop-opacity="0.000"/></radialGradient><radialGradient id="obg-h13"><stop offset="0.0" stop-color="#b04a6f" stop-opacity="0.852"/><stop offset="0.1" stop-color="#b04a6f" stop-opacity="0.815"/><stop offset="0.2" stop-color="#b04a6f" stop-opacity="0.712"/><stop offset="0.3" stop-color="#b04a6f" stop-opacity="0.568"/><stop offset="0.4" stop-color="#b04a6f" stop-opacity="0.415"/><stop offset="0.5" stop-color="#b04a6f" stop-opacity="0.277"/><stop offset="0.6" stop-color="#b04a6f" stop-opacity="0.169"/><stop offset="0.7" stop-color="#b04a6f" stop-opacity="0.094"/><stop offset="0.8" stop-color="#b04a6f" stop-opacity="0.048"/><stop offset="0.9" stop-color="#b04a6f" stop-opacity="0.022"/><stop offset="1.0" stop-color="#b04a6f" stop-opacity="0.000"/></radialGradient><radialGradient id="obg-h14"><stop offset="0.0" stop-color="#fdcfca" stop-opacity="0.613"/><stop offset="0.1" stop-color="#fdcfca" stop-opacity="0.586"/><stop offset="0.2" stop-color="#fdcfca" stop-opacity="0.512"/><stop offset="0.3" stop-color="#fdcfca" stop-opacity="0.409"/><stop offset="0.4" stop-color="#fdcfca" stop-opacity="0.298"/><stop offset="0.5" stop-color="#fdcfca" stop-opacity="0.199"/><stop offset="0.6" stop-color="#fdcfca" stop-opacity="0.121"/><stop offset="0.7" stop-color="#fdcfca" stop-opacity="0.068"/><stop offset="0.8" stop-color="#fdcfca" stop-opacity="0.034"/><stop offset="0.9" stop-color="#fdcfca" stop-opacity="0.016"/><stop offset="1.0" stop-color="#fdcfca" stop-opacity="0.000"/></radialGradient><radialGradient id="obg-h15"><stop offset="0.0" stop-color="#f996b7" stop-opacity="0.776"/><stop offset="0.1" stop-color="#f996b7" stop-opacity="0.742"/><stop offset="0.2" stop-color="#f996b7" stop-opacity="0.648"/><stop offset="0.3" stop-color="#f996b7" stop-opacity="0.518"/><stop offset="0.4" stop-color="#f996b7" stop-opacity="0.378"/><stop offset="0.5" stop-color="#f996b7" stop-opacity="0.252"/><stop offset="0.6" stop-color="#f996b7" stop-opacity="0.154"/><stop offset="0.7" stop-color="#f996b7" stop-opacity="0.086"/><stop offset="0.8" stop-color="#f996b7" stop-opacity="0.044"/><stop offset="0.9" stop-color="#f996b7" stop-opacity="0.020"/><stop offset="1.0" stop-color="#f996b7" stop-opacity="0.000"/></radialGradient><radialGradient id="obg-h16"><stop offset="0.0" stop-color="#f0afbd" stop-opacity="0.966"/><stop offset="0.1" stop-color="#f0afbd" stop-opacity="0.923"/><stop offset="0.2" stop-color="#f0afbd" stop-opacity="0.807"/><stop offset="0.3" stop-color="#f0afbd" stop-opacity="0.644"/><stop offset="0.4" stop-color="#f0afbd" stop-opacity="0.470"/><stop offset="0.5" stop-color="#f0afbd" stop-opacity="0.314"/><stop offset="0.6" stop-color="#f0afbd" stop-opacity="0.191"/><stop offset="0.7" stop-color="#f0afbd" stop-opacity="0.107"/><stop offset="0.8" stop-color="#f0afbd" stop-opacity="0.054"/><stop offset="0.9" stop-color="#f0afbd" stop-opacity="0.025"/><stop offset="1.0" stop-color="#f0afbd" stop-opacity="0.000"/></radialGradient><radialGradient id="obg-h17"><stop offset="0.0" stop-color="#cc728f" stop-opacity="0.934"/><stop offset="0.1" stop-color="#cc728f" stop-opacity="0.893"/><stop offset="0.2" stop-color="#cc728f" stop-opacity="0.780"/><stop offset="0.3" stop-color="#cc728f" stop-opacity="0.623"/><stop offset="0.4" stop-color="#cc728f" stop-opacity="0.455"/><stop offset="0.5" stop-color="#cc728f" stop-opacity="0.303"/><stop offset="0.6" stop-color="#cc728f" stop-opacity="0.185"/><stop offset="0.7" stop-color="#cc728f" stop-opacity="0.103"/><stop offset="0.8" stop-color="#cc728f" stop-opacity="0.052"/><stop offset="0.9" stop-color="#cc728f" stop-opacity="0.024"/><stop offset="1.0" stop-color="#cc728f" stop-opacity="0.000"/></radialGradient><radialGradient id="obg-h18"><stop offset="0.0" stop-color="#f24f8d" stop-opacity="0.324"/><stop offset="0.1" stop-color="#f24f8d" stop-opacity="0.310"/><stop offset="0.2" stop-color="#f24f8d" stop-opacity="0.271"/><stop offset="0.3" stop-color="#f24f8d" stop-opacity="0.216"/><stop offset="0.4" stop-color="#f24f8d" stop-opacity="0.158"/><stop offset="0.5" stop-color="#f24f8d" stop-opacity="0.105"/><stop offset="0.6" stop-color="#f24f8d" stop-opacity="0.064"/><stop offset="0.7" stop-color="#f24f8d" stop-opacity="0.036"/><stop offset="0.8" stop-color="#f24f8d" stop-opacity="0.018"/><stop offset="0.9" stop-color="#f24f8d" stop-opacity="0.008"/><stop offset="1.0" stop-color="#f24f8d" stop-opacity="0.000"/></radialGradient><radialGradient id="obg-h19"><stop offset="0.0" stop-color="#d47e96" stop-opacity="0.115"/><stop offset="0.1" stop-color="#d47e96" stop-opacity="0.110"/><stop offset="0.2" stop-color="#d47e96" stop-opacity="0.096"/><stop offset="0.3" stop-color="#d47e96" stop-opacity="0.077"/><stop offset="0.4" stop-color="#d47e96" stop-opacity="0.056"/><stop offset="0.5" stop-color="#d47e96" stop-opacity="0.037"/><stop offset="0.6" stop-color="#d47e96" stop-opacity="0.023"/><stop offset="0.7" stop-color="#d47e96" stop-opacity="0.013"/><stop offset="0.8" stop-color="#d47e96" stop-opacity="0.006"/><stop offset="0.9" stop-color="#d47e96" stop-opacity="0.003"/><stop offset="1.0" stop-color="#d47e96" stop-opacity="0.000"/></radialGradient><radialGradient id="obg-h20"><stop offset="0.0" stop-color="#f57da5" stop-opacity="0.431"/><stop offset="0.1" stop-color="#f57da5" stop-opacity="0.412"/><stop offset="0.2" stop-color="#f57da5" stop-opacity="0.360"/><stop offset="0.3" stop-color="#f57da5" stop-opacity="0.287"/><stop offset="0.4" stop-color="#f57da5" stop-opacity="0.210"/><stop offset="0.5" stop-color="#f57da5" stop-opacity="0.140"/><stop offset="0.6" stop-color="#f57da5" stop-opacity="0.085"/><stop offset="0.7" stop-color="#f57da5" stop-opacity="0.048"/><stop offset="0.8" stop-color="#f57da5" stop-opacity="0.024"/><stop offset="0.9" stop-color="#f57da5" stop-opacity="0.011"/><stop offset="1.0" stop-color="#f57da5" stop-opacity="0.000"/></radialGradient><radialGradient id="obg-h21"><stop offset="0.0" stop-color="#aa1045" stop-opacity="0.365"/><stop offset="0.1" stop-color="#aa1045" stop-opacity="0.349"/><stop offset="0.2" stop-color="#aa1045" stop-opacity="0.305"/><stop offset="0.3" stop-color="#aa1045" stop-opacity="0.243"/><stop offset="0.4" stop-color="#aa1045" stop-opacity="0.178"/><stop offset="0.5" stop-color="#aa1045" stop-opacity="0.119"/><stop offset="0.6" stop-color="#aa1045" stop-opacity="0.072"/><stop offset="0.7" stop-color="#aa1045" stop-opacity="0.040"/><stop offset="0.8" stop-color="#aa1045" stop-opacity="0.020"/><stop offset="0.9" stop-color="#aa1045" stop-opacity="0.010"/><stop offset="1.0" stop-color="#aa1045" stop-opacity="0.000"/></radialGradient><radialGradient id="obg-h22"><stop offset="0.0" stop-color="#c2617f" stop-opacity="0.851"/><stop offset="0.1" stop-color="#c2617f" stop-opacity="0.814"/><stop offset="0.2" stop-color="#c2617f" stop-opacity="0.711"/><stop offset="0.3" stop-color="#c2617f" stop-opacity="0.568"/><stop offset="0.4" stop-color="#c2617f" stop-opacity="0.414"/><stop offset="0.5" stop-color="#c2617f" stop-opacity="0.276"/><stop offset="0.6" stop-color="#c2617f" stop-opacity="0.168"/><stop offset="0.7" stop-color="#c2617f" stop-opacity="0.094"/><stop offset="0.8" stop-color="#c2617f" stop-opacity="0.048"/><stop offset="0.9" stop-color="#c2617f" stop-opacity="0.022"/><stop offset="1.0" stop-color="#c2617f" stop-opacity="0.000"/></radialGradient><radialGradient id="obg-h23"><stop offset="0.0" stop-color="#fd9fb9" stop-opacity="0.532"/><stop offset="0.1" stop-color="#fd9fb9" stop-opacity="0.509"/><stop offset="0.2" stop-color="#fd9fb9" stop-opacity="0.444"/><stop offset="0.3" stop-color="#fd9fb9" stop-opacity="0.355"/><stop offset="0.4" stop-color="#fd9fb9" stop-opacity="0.259"/><stop offset="0.5" stop-color="#fd9fb9" stop-opacity="0.173"/><stop offset="0.6" stop-color="#fd9fb9" stop-opacity="0.105"/><stop offset="0.7" stop-color="#fd9fb9" stop-opacity="0.059"/><stop offset="0.8" stop-color="#fd9fb9" stop-opacity="0.030"/><stop offset="0.9" stop-color="#fd9fb9" stop-opacity="0.014"/><stop offset="1.0" stop-color="#fd9fb9" stop-opacity="0.000"/></radialGradient><radialGradient id="obg-h24"><stop offset="0.0" stop-color="#f79cb5" stop-opacity="0.794"/><stop offset="0.1" stop-color="#f79cb5" stop-opacity="0.759"/><stop offset="0.2" stop-color="#f79cb5" stop-opacity="0.663"/><stop offset="0.3" stop-color="#f79cb5" stop-opacity="0.530"/><stop offset="0.4" stop-color="#f79cb5" stop-opacity="0.387"/><stop offset="0.5" stop-color="#f79cb5" stop-opacity="0.258"/><stop offset="0.6" stop-color="#f79cb5" stop-opacity="0.157"/><stop offset="0.7" stop-color="#f79cb5" stop-opacity="0.088"/><stop offset="0.8" stop-color="#f79cb5" stop-opacity="0.045"/><stop offset="0.9" stop-color="#f79cb5" stop-opacity="0.021"/><stop offset="1.0" stop-color="#f79cb5" stop-opacity="0.000"/></radialGradient><radialGradient id="obg-h25"><stop offset="0.0" stop-color="#f1b8bc" stop-opacity="0.624"/><stop offset="0.1" stop-color="#f1b8bc" stop-opacity="0.597"/><stop offset="0.2" stop-color="#f1b8bc" stop-opacity="0.521"/><stop offset="0.3" stop-color="#f1b8bc" stop-opacity="0.416"/><stop offset="0.4" stop-color="#f1b8bc" stop-opacity="0.304"/><stop offset="0.5" stop-color="#f1b8bc" stop-opacity="0.203"/><stop offset="0.6" stop-color="#f1b8bc" stop-opacity="0.123"/><stop offset="0.7" stop-color="#f1b8bc" stop-opacity="0.069"/><stop offset="0.8" stop-color="#f1b8bc" stop-opacity="0.035"/><stop offset="0.9" stop-color="#f1b8bc" stop-opacity="0.016"/><stop offset="1.0" stop-color="#f1b8bc" stop-opacity="0.000"/></radialGradient></defs><ellipse cx="857.1" cy="876.2" rx="289.5" ry="91.5" transform="rotate(-2.6 857.1 876.2)" fill="url(#obg-h0)"/><ellipse cx="581.7" cy="330.6" rx="226.0" ry="224.4" transform="rotate(-24.6 581.7 330.6)" fill="url(#obg-h1)"/><ellipse cx="365.0" cy="854.1" rx="287.9" ry="195.1" transform="rotate(9.6 365.0 854.1)" fill="url(#obg-h2)"/><ellipse cx="1137.4" cy="347.8" rx="192.8" ry="167.6" transform="rotate(-4.0 1137.4 347.8)" fill="url(#obg-h3)"/><ellipse cx="609.2" cy="520.5" rx="419.5" ry="136.0" transform="rotate(-3.3 609.2 520.5)" fill="url(#obg-h4)"/><ellipse cx="738.1" cy="699.9" rx="616.7" ry="128.5" transform="rotate(29.1 738.1 699.9)" fill="url(#obg-h5)"/><ellipse cx="1080.1" cy="609.6" rx="267.8" ry="383.1" transform="rotate(83.7 1080.1 609.6)" fill="url(#obg-h6)"/><ellipse cx="806.9" cy="165.3" rx="206.5" ry="312.8" transform="rotate(19.7 806.9 165.3)" fill="url(#obg-h7)"/><ellipse cx="362.5" cy="599.1" rx="207.1" ry="375.4" transform="rotate(25.4 362.5 599.1)" fill="url(#obg-h8)"/><ellipse cx="781.6" cy="844.0" rx="495.4" ry="187.1" transform="rotate(8.9 781.6 844.0)" fill="url(#obg-h9)"/><ellipse cx="1097.0" cy="525.0" rx="308.5" ry="170.1" transform="rotate(76.9 1097.0 525.0)" fill="url(#obg-h10)"/><ellipse cx="753.3" cy="626.0" rx="958.4" ry="1110.9" transform="rotate(7.7 753.3 626.0)" fill="url(#obg-h11)"/><ellipse cx="594.5" cy="711.1" rx="604.1" ry="172.5" transform="rotate(0.6 594.5 711.1)" fill="url(#obg-h12)"/><ellipse cx="1060.7" cy="808.4" rx="273.2" ry="129.1" transform="rotate(-15.8 1060.7 808.4)" fill="url(#obg-h13)"/><ellipse cx="434.8" cy="690.5" rx="339.8" ry="193.9" transform="rotate(20.9 434.8 690.5)" fill="url(#obg-h14)"/><ellipse cx="714.7" cy="379.6" rx="135.2" ry="297.5" transform="rotate(4.4 714.7 379.6)" fill="url(#obg-h15)"/><ellipse cx="968.2" cy="416.2" rx="438.1" ry="357.3" transform="rotate(8.3 968.2 416.2)" fill="url(#obg-h16)"/><ellipse cx="514.1" cy="537.3" rx="166.6" ry="442.3" transform="rotate(14.8 514.1 537.3)" fill="url(#obg-h17)"/><ellipse cx="808.2" cy="801.7" rx="292.2" ry="764.0" transform="rotate(-4.0 808.2 801.7)" fill="url(#obg-h18)"/><ellipse cx="1173.9" cy="865.8" rx="121.6" ry="256.9" transform="rotate(-109.8 1173.9 865.8)" fill="url(#obg-h19)"/><ellipse cx="599.7" cy="161.8" rx="429.3" ry="230.3" transform="rotate(-50.2 599.7 161.8)" fill="url(#obg-h20)"/><ellipse cx="1092.4" cy="379.3" rx="365.0" ry="404.8" transform="rotate(-82.9 1092.4 379.3)" fill="url(#obg-h21)"/><ellipse cx="1191.1" cy="519.3" rx="167.5" ry="109.1" transform="rotate(-10.8 1191.1 519.3)" fill="url(#obg-h22)"/><ellipse cx="682.6" cy="619.3" rx="246.9" ry="747.1" transform="rotate(48.2 682.6 619.3)" fill="url(#obg-h23)"/><ellipse cx="923.1" cy="763.3" rx="366.6" ry="288.9" transform="rotate(60.9 923.1 763.3)" fill="url(#obg-h24)"/><ellipse cx="742.7" cy="811.5" rx="355.1" ry="283.3" transform="rotate(23.9 742.7 811.5)" fill="url(#obg-h25)"/></svg>
 <div class="obg-glow"></div>
 <svg class="obg-art" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
@@ -350,11 +379,12 @@ ul.todo input{width:20px;height:20px;margin-top:3px;accent-color:var(--primary)}
     return (b.n - 1) * (1 - Math.pow(1 - seg(t, b.t0, b.t1), 1.6));
   }
   var TONES = [1, 0.8, 0.57, 0.3], lastStream = '';
+  var n1 = function (v) { return Math.round(v * 10) / 10; };   // faster than toFixed(1)
   function blob(p) {               // smooth closed curve through the outline points (quadratics through midpoints)
-    var n = p.length / 2, i, j, s = 'M' + ((p[2 * n - 2] + p[0]) / 2).toFixed(1) + ' ' + ((p[2 * n - 1] + p[1]) / 2).toFixed(1);
+    var n = p.length / 2, i, j, s = 'M' + n1((p[2 * n - 2] + p[0]) / 2) + ' ' + n1((p[2 * n - 1] + p[1]) / 2);
     for (i = 0; i < n; i++) {
       j = (i + 1) % n;
-      s += 'Q' + p[2 * i].toFixed(1) + ' ' + p[2 * i + 1].toFixed(1) + ' ' + ((p[2 * i] + p[2 * j]) / 2).toFixed(1) + ' ' + ((p[2 * i + 1] + p[2 * j + 1]) / 2).toFixed(1);
+      s += 'Q' + n1(p[2 * i]) + ' ' + n1(p[2 * i + 1]) + ' ' + n1((p[2 * i] + p[2 * j]) / 2) + ' ' + n1((p[2 * i + 1] + p[2 * j + 1]) / 2);
     }
     return s + 'Z';
   }
@@ -376,7 +406,7 @@ ul.todo input{width:20px;height:20px;margin-top:3px;accent-color:var(--primary)}
       done = smooth(seg(t, b.t1, b.t1 + 0.6));           // once fully grown the tip relaxes to its natural taper
       last = Math.min(b.n - 1, Math.ceil(F));
       L = [[], [], [], []]; R = [[], [], [], []];
-      for (i = 0; i <= last; i++) {
+      for (i = 0; i <= last; i = i < last && i + 2 > last ? last : i + 2) {   // every 2nd sample + the tip: half the work, same curve
         fi = Math.min(i, F); u = fi - Math.floor(fi); a = Math.min(b.n - 2, Math.floor(fi));
         x = lerp(b.x[a], b.x[a + 1], u); y = lerp(b.y[a], b.y[a + 1], u); w = lerp(b.w[a], b.w[a + 1], u);
         nx = lerp(b.nx[a], b.nx[a + 1], u); ny = lerp(b.ny[a], b.ny[a + 1], u);
@@ -572,9 +602,11 @@ ul.todo input{width:20px;height:20px;margin-top:3px;accent-color:var(--primary)}
     resolveDone();
   }
   function frame(now) {
-    var t = (now - t0) / 1000 * speed;
-    if (fxOn && !lite && now - prev > 42 && ++slow >= 2) lite = true;   // filter too heavy for this device: drop it
+    var gap = now - prev;
+    if (fxOn && !lite && gap > 42 && ++slow >= 2) lite = true;   // filter too heavy for this device: drop it
+    if (gap > 50) t0 += gap - 1000 / 60;                          // a stalled frame: continue smoothly instead of jumping ahead
     prev = now;
+    var t = (now - t0) / 1000 * speed;
     if (t >= T.end) { render(T.end); raf = 0; fire(); return; }
     render(t);
     raf = requestAnimationFrame(frame);
@@ -596,8 +628,9 @@ ul.todo input{width:20px;height:20px;margin-top:3px;accent-color:var(--primary)}
 
   measure(); render(0);
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) finish();
-  else if (root.getAttribute('data-autoplay') !== 'false') play();
+  if (root.getAttribute('data-autoplay') === 'false') { /* the host page starts it */ }
+  else if (reduce) finish();
+  else play();
 })();
 </script>
 <!-- ===== OBGYNIE SPLASH: end (… to here) ===== -->
@@ -989,11 +1022,12 @@ function sessionsFor(sub){
 function progress(){
   const ses=S.student?sessionsFor(S.student.subgroup):[], att=LS.get(PK("attended"),{});
   const nAtt=ses.filter(s=>att[s.col]).length;
-  let todo=0,cas=0;
-  Object.keys(D).forEach(k=>{const t=LS.get("todo:"+k,{});todo+=Object.values(t).filter(Boolean).length; if(caseCounted(k)) cas++});
+  let todo=0;
+  Object.keys(D).forEach(k=>{const t=LS.get("todo:"+k,{});todo+=Object.values(t).filter(Boolean).length});
+  bank(); const banked=Object.values(ledger()).reduce((n,v)=>n+v,0);
   const qok=LS.get(PK("qok"),{}),qc=LS.get(PK("qcalc"),{}),fb=LS.get(PK("fbsent"),{});
   const q=Object.values(qok).reduce((n,v)=>n+v.length,0), calc=Object.values(qc).reduce((n,v)=>n+Math.min(v,XP.calcMax),0);
-  const xp=nAtt*XP.att+q*XP.q+calc*XP.calc+cas*XP.cas+(sheetCounted()?XP.sheet:0)+Object.keys(fb).length*XP.fb+todo*XP.todo;
+  const xp=nAtt*XP.att+q*XP.q+calc*XP.calc+banked+Object.keys(fb).length*XP.fb+todo*XP.todo;
   return {ses,att,nAtt,xp,lv:1+Math.floor(xp/XP.per)};
 }
 function xpCheck(){ // toast when the student reaches a new level
@@ -1009,7 +1043,7 @@ function progHTML(){
     <div class="bar xp" role="progressbar" aria-label="XP towards next level" aria-valuenow="${inLv}" aria-valuemin="0" aria-valuemax="${XP.per}"><i style="width:${inLv}%"></i></div>
     <div class="prow"><b>📅 Sessions attended</b><span class="note">${nAtt} / ${ses.length}</span></div>
     <div class="bar at" role="progressbar" aria-label="Sessions attended" aria-valuenow="${nAtt}" aria-valuemin="0" aria-valuemax="${ses.length}"><i style="width:${ses.length?Math.round(nAtt*100/ses.length):0}%"></i></div>
-    <p class="note" style="margin:8px 0 0;font-size:12.5px">Earn XP: attend a session +${XP.att} · correct answer +${XP.q} · case report or clinical sheet +${XP.cas} · feedback +${XP.fb} · to-do item +${XP.todo}. Mark a session as attended on its page.</p>
+    <p class="note" style="margin:8px 0 0;font-size:12.5px">Earn XP: attend a session +${XP.att} · correct answer +${XP.q} · each case report or clinical sheet +${XP.cas} · feedback +${XP.fb} · to-do item +${XP.todo}. Mark a session as attended on its page.</p>
   </div>`;
 }
 function attHTML(id){ // attendance buttons on an activity's header card
@@ -1120,7 +1154,9 @@ function caseHTML(actId){
    <div class="row"><button class="btn small ${t==="obs"?"":"ghost"}" data-case="obs">Obstetric case</button><button class="btn small ${t==="gyn"?"":"ghost"}" data-case="gyn">Gynecology case</button></div>
    ${t?`<label class="note" style="display:block;margin-top:10px">${t==="obs"?"Obstetric":"Gynecology"} case – saved only on this device</label><textarea id="casetxt" data-ck="${actId}:${t}" placeholder="Write your case here… (no patient names)">${esc(txt)}</textarea>
    <p class="note" id="casehint" style="margin:6px 0">${caseHint(actId,txt)}</p>
-   <div class="row no-print"><button class="btn small" id="caseprint">🖨️ Print</button><button class="btn small" id="casepdf">📄 Save as PDF</button><button class="btn ghost small" id="viewsheet">Open the clinical sheet</button></div>`:""}`;
+   <div class="row no-print"><button class="btn small" id="casesave">💾 Save &amp; start new case</button><button class="btn small" id="caseprint">🖨️ Print</button><button class="btn small" id="casepdf">📄 Save as PDF</button></div>
+   <button class="btn ghost small no-print" id="viewsheet" style="margin-top:8px">Open the clinical sheet</button>`:""}
+   ${savedCasesHTML(actId)}`;
 }
 
 /* Assessment engine */
@@ -1235,21 +1271,61 @@ function vActivity(){
    ${sec("s3-"+id,"3 · What to do after?",after)}`;
 }
 
-/* ---------- XP for case reports and the clinical sheet ---------- */
-const CASE_MIN=40, SHEET_MIN=5;
+/* ---------- XP for case reports and the clinical sheet: BANKED ----------
+   Each case (draft) and each clinical sheet has its own id. When it first qualifies (case ≥40 characters,
+   sheet ≥5 fields) its XP is written to a per-student ledger PK("earned") and never taken back, so
+   "Save & start new", "Clear sheet" and deleting a saved copy all keep the XP.
+   Caps: 5 cases per activity, 10 clinical sheets. Saved copies: PK("cases"), PK("sheets"). */
+const CASE_MIN=40, SHEET_MIN=5, CASE_CAP=5, SHEET_CAP=10;
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function draftId(kind){let id=LS.get("draftid:"+kind,null); if(!id){id=newId();LS.set("draftid:"+kind,id)} return id}
+const caseText=act=>{const t=LS.get("casetype:"+act,"");return t?(LS.get("case:"+act+":"+t,"")||"").trim():""};
 const caseCounted=act=>["obs","gyn"].some(ty=>(LS.get("case:"+act+":"+ty,"")||"").trim().length>=CASE_MIN);
-function caseHint(act,txt){
-  const n=(txt||"").trim().length;
-  return caseCounted(act)?`✅ This case report earned +${XP.cas} XP.`:`Write ${CASE_MIN-n} more character${CASE_MIN-n===1?"":"s"} to earn +${XP.cas} XP.`;
-}
-function sheetFilled(){
-  const d=LS.get("sheet",{});
+function sheetFilled(d){
+  d=d||LS.get("sheet",{});
   return Object.entries(d).filter(([k,v])=>k!=="0.0"&&k!=="0.8"&&String(v??"").trim()!=="").length;
 }
 const sheetCounted=()=>sheetFilled()>=SHEET_MIN;
+const ledger=()=>S.student?LS.get(PK("earned"),{}):{};
+const nEarned=pre=>Object.keys(ledger()).filter(k=>k.startsWith(pre)).length;
+function bank(){ // record XP for anything that qualifies right now; returns what was newly earned
+  if(!S.student) return [];
+  const L=ledger(), got=[];
+  Object.keys(D).forEach(act=>{
+    if(!caseCounted(act)) return;
+    const k="case:"+act+":"+draftId("case:"+act);
+    if(!L[k]&&Object.keys(L).filter(x=>x.startsWith("case:"+act+":")).length<CASE_CAP){L[k]=XP.cas;got.push("case")}
+  });
+  if(sheetCounted()){const k="sheet:"+draftId("sheet"); if(!L[k]&&Object.keys(L).filter(x=>x.startsWith("sheet:")).length<SHEET_CAP){L[k]=XP.sheet;got.push("sheet")}}
+  if(got.length) LS.set(PK("earned"),L);
+  return got;
+}
+function caseHint(act,txt){
+  const n=(txt||"").trim().length;
+  if(ledger()["case:"+act+":"+draftId("case:"+act)]) return `✅ This case earned +${XP.cas} XP. Tap “Save & start new case” to record another one — your XP stays.`;
+  if(nEarned("case:"+act+":")>=CASE_CAP) return `You've earned the most XP for cases here (${CASE_CAP} cases). You can still save more cases.`;
+  return `Write ${Math.max(1,CASE_MIN-n)} more character${CASE_MIN-n===1?"":"s"} to earn +${XP.cas} XP.`;
+}
 function sheetHint(){
   const n=sheetFilled();
-  return sheetCounted()?`✅ Your clinical sheet earned +${XP.sheet} XP.`:`Fill in ${SHEET_MIN-n} more field${SHEET_MIN-n===1?"":"s"} to earn +${XP.sheet} XP.`;
+  if(ledger()["sheet:"+draftId("sheet")]) return `✅ This sheet earned +${XP.sheet} XP. Tap “Save & start new sheet” for your next patient — your XP stays.`;
+  if(nEarned("sheet:")>=SHEET_CAP) return `You've earned the most XP for sheets (${SHEET_CAP}). You can still save more sheets.`;
+  return `Fill in ${Math.max(1,SHEET_MIN-n)} more field${SHEET_MIN-n===1?"":"s"} to earn +${XP.sheet} XP.`;
+}
+const shortDate=iso=>{try{return new Date(iso).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}catch(e){return ""}};
+function savedCasesHTML(act){
+  const L=(S.student?LS.get(PK("cases"),[]):[]).filter(c=>c.act===act);
+  if(!L.length) return "";
+  return `<h4 style="margin:16px 0 6px">My saved cases (${L.length})</h4>`+L.map((c,i)=>`<div class="saved"><div><b>Case ${i+1} · ${c.type==="obs"?"Obstetric":"Gynecology"} · ${shortDate(c.at)}</b>
+    <p class="note" dir="auto">${esc(c.text.slice(0,110))}${c.text.length>110?"…":""}</p></div>
+    <div class="row"><button class="btn ghost small" data-cpdf="${c.id}">📄 PDF</button><button class="btn ghost small" data-cprint="${c.id}">🖨️ Print</button><button class="btn ghost small" data-cdel="${c.id}">🗑️ Delete</button></div></div>`).join("");
+}
+function savedSheetsHTML(){
+  const L=S.student?LS.get(PK("sheets"),[]):[];
+  if(!L.length) return "";
+  return `<h3 class="no-print" style="margin-top:20px">My saved sheets (${L.length})</h3>`+L.map((s,i)=>{const cc=String(s.data["1.0"]||"").trim();return `<div class="saved no-print"><div><b>Sheet ${i+1} · ${shortDate(s.at)}</b>
+    ${cc?`<p class="note" dir="auto">${esc(cc.slice(0,90))}${cc.length>90?"…":""}</p>`:""}</div>
+    <div class="row"><button class="btn ghost small" data-spdf="${s.id}">📄 PDF</button><button class="btn ghost small" data-sprint="${s.id}">🖨️ Print</button><button class="btn ghost small" data-sdel="${s.id}">🗑️ Delete</button></div></div>`}).join("");
 }
 
 /* ---------- PRINT and SAVE AS PDF (both done on the device; nothing is uploaded) ----------
@@ -1259,13 +1335,13 @@ function sheetHint(){
    and a small PDF file is assembled by hand and downloaded. */
 const todayISO=()=>{const n=new Date();return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0")};
 const docMeta=()=>({t:"meta",s:"OBGYNIE · Kasr Al-Ainy OBGYN rotation · "+todayISO()+" · saved on this device, no patient names"});
-function caseBlocks(act){
-  const t=LS.get("casetype:"+act,""), txt=t?(LS.get("case:"+act+":"+t,"")||"").trim():"";
+function caseBlocks(act,t,txt){
+  if(t===undefined){t=LS.get("casetype:"+act,""); txt=caseText(act)}
   if(!txt) return null;
   return [{t:"h1",s:"Case report"},docMeta(),{t:"h2",s:ACTS[act].en+" · "+(t==="obs"?"Obstetric case":"Gynecology case")},{t:"p",s:txt}];
 }
-function sheetBlocks(){
-  const d=LS.get("sheet",{}), out=[{t:"h1",s:"Obstetrics & Gynecology Clinical Sheet"},docMeta()];
+function sheetBlocks(d){
+  d=d||LS.get("sheet",{}); const out=[{t:"h1",s:"Obstetrics & Gynecology Clinical Sheet"},docMeta()];
   let any=false;
   SHEET.forEach(([title,fields],si)=>{
     const items=[];
@@ -1372,7 +1448,8 @@ function vSheet(){
     }
   });
   h+=`<p class="note no-print" id="sheethint" style="margin-top:16px">${sheetHint()}</p>
-  <div class="row no-print"><button class="btn small" id="sheetprint">🖨️ Print</button><button class="btn small" id="sheetpdf">📄 Save as PDF</button><button class="btn ghost small" id="clearsheet">Clear sheet</button></div></div>`;
+  <div class="row no-print"><button class="btn small" id="sheetsave">💾 Save &amp; start new sheet</button><button class="btn small" id="sheetprint">🖨️ Print</button><button class="btn small" id="sheetpdf">📄 Save as PDF</button><button class="btn ghost small" id="clearsheet">Clear sheet</button></div>
+  ${savedSheetsHTML()}</div>`;
   return h;
 }
 
@@ -1448,11 +1525,27 @@ function bind(){
   app.querySelectorAll("[data-sub]").forEach(s=>s.querySelector(".sh").onclick=()=>{const k=s.dataset.sub;S.open[k]=!S.open[k];render()});
   app.querySelectorAll("[data-todo]").forEach(c=>c.onchange=()=>{const [a,i]=c.dataset.todo.split("|");const d=LS.get("todo:"+a,{});d[i]=c.checked;LS.set("todo:"+a,d);c.nextElementSibling.classList.toggle("done",c.checked);xpCheck()});
   app.querySelectorAll("[data-case]").forEach(b=>b.onclick=()=>{LS.set("casetype:"+S.act,b.dataset.case);render()});
-  const ct=$("#casetxt"); if(ct) ct.oninput=()=>{const was=caseCounted(S.act);LS.set("case:"+ct.dataset.ck,ct.value);
-    if(!was&&caseCounted(S.act)) toast(`📝 Case report · +${XP.cas} XP`);
+  const ct=$("#casetxt"); if(ct) ct.oninput=()=>{LS.set("case:"+ct.dataset.ck,ct.value);
+    if(bank().includes("case")) toast(`📝 Case report · +${XP.cas} XP`);
     const hn=$("#casehint"); if(hn) hn.textContent=caseHint(S.act,ct.value); xpCheck()};
   const cp=$("#caseprint"); if(cp) cp.onclick=()=>{const B=caseBlocks(S.act); if(!B) return toast("Write your case first"); printBlocks(B)};
   const cf=$("#casepdf"); if(cf) cf.onclick=()=>{const B=caseBlocks(S.act); if(!B) return toast("Write your case first"); savePDF(B,`OBGYNIE-case-report-${S.act}-${todayISO()}.pdf`)};
+  const csv=$("#casesave"); if(csv) csv.onclick=()=>{
+    const t=LS.get("casetype:"+S.act,""), txt=caseText(S.act); if(!txt) return toast("Write your case first");
+    bank(); const L=LS.get(PK("cases"),[]); L.push({id:draftId("case:"+S.act),act:S.act,type:t,text:txt,at:new Date().toISOString()}); LS.set(PK("cases"),L);
+    LS.set("case:"+S.act+":"+t,""); LS.del("draftid:case:"+S.act); render(); toast("💾 Case saved on this device. Your XP is kept ✨")};
+  const savedCase=id=>(LS.get(PK("cases"),[])).find(c=>c.id===id);
+  app.querySelectorAll("[data-cpdf]").forEach(b=>b.onclick=()=>{const c=savedCase(b.dataset.cpdf); if(c) savePDF(caseBlocks(c.act,c.type,c.text),`OBGYNIE-case-report-${c.act}-${c.at.slice(0,10)}.pdf`)});
+  app.querySelectorAll("[data-cprint]").forEach(b=>b.onclick=()=>{const c=savedCase(b.dataset.cprint); if(c) printBlocks(caseBlocks(c.act,c.type,c.text))});
+  app.querySelectorAll("[data-cdel]").forEach(b=>b.onclick=()=>{if(confirm("Delete this saved case from this device? Your XP stays.")){LS.set(PK("cases"),LS.get(PK("cases"),[]).filter(c=>c.id!==b.dataset.cdel));render()}});
+  const ssv=$("#sheetsave"); if(ssv) ssv.onclick=()=>{
+    const d=LS.get("sheet",{}); if(!sheetFilled(d)) return toast("The sheet is empty");
+    bank(); const L=LS.get(PK("sheets"),[]); L.push({id:draftId("sheet"),at:new Date().toISOString(),data:d}); LS.set(PK("sheets"),L);
+    LS.del("sheet"); LS.del("draftid:sheet"); render(); scrollTo(0,0); toast("💾 Sheet saved on this device. Your XP is kept ✨")};
+  const savedSheet=id=>(LS.get(PK("sheets"),[])).find(s=>s.id===id);
+  app.querySelectorAll("[data-spdf]").forEach(b=>b.onclick=()=>{const s=savedSheet(b.dataset.spdf); if(s) savePDF(sheetBlocks(s.data),`OBGYNIE-clinical-sheet-${s.at.slice(0,10)}.pdf`)});
+  app.querySelectorAll("[data-sprint]").forEach(b=>b.onclick=()=>{const s=savedSheet(b.dataset.sprint); if(s) printBlocks(sheetBlocks(s.data))});
+  app.querySelectorAll("[data-sdel]").forEach(b=>b.onclick=()=>{if(confirm("Delete this saved sheet from this device? Your XP stays.")){LS.set(PK("sheets"),LS.get(PK("sheets"),[]).filter(s=>s.id!==b.dataset.sdel));render()}});
   const sp=$("#sheetprint"); if(sp) sp.onclick=()=>{const B=sheetBlocks(); if(!B) return toast("The sheet is empty"); printBlocks(B)};
   const sf=$("#sheetpdf"); if(sf) sf.onclick=()=>{const B=sheetBlocks(); if(!B) return toast("The sheet is empty"); savePDF(B,`OBGYNIE-clinical-sheet-${todayISO()}.pdf`)};
   app.querySelectorAll("[data-att]").forEach(b=>b.onclick=()=>{const t=LS.get(PK("attended"),{});if(t[b.dataset.att])delete t[b.dataset.att];else t[b.dataset.att]=true;LS.set(PK("attended"),t);
@@ -1480,9 +1573,9 @@ function bind(){
     ["fb1","fb2"].forEach(i=>$("#"+i).addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}}));
   }
   // sheet autosave
-  app.querySelectorAll("[data-sk]").forEach(el=>{const h=()=>{const was=sheetCounted();const d=LS.get("sheet",{});d[el.dataset.sk]=el.value;LS.set("sheet",d);
-    if(!was&&sheetCounted()) toast(`📋 Clinical sheet · +${XP.sheet} XP`); const hn=$("#sheethint"); if(hn) hn.textContent=sheetHint(); xpCheck()};el.addEventListener("input",h);el.addEventListener("change",h)});
-  const cl=$("#clearsheet"); if(cl) cl.onclick=()=>{if(confirm("Clear the whole clinical sheet?")){LS.del("sheet");render()}};
+  app.querySelectorAll("[data-sk]").forEach(el=>{const h=()=>{const d=LS.get("sheet",{});d[el.dataset.sk]=el.value;LS.set("sheet",d);
+    if(bank().includes("sheet")) toast(`📋 Clinical sheet · +${XP.sheet} XP`); const hn=$("#sheethint"); if(hn) hn.textContent=sheetHint(); xpCheck()};el.addEventListener("input",h);el.addEventListener("change",h)});
+  const cl=$("#clearsheet"); if(cl) cl.onclick=()=>{if(confirm("Clear the whole clinical sheet? Any XP it earned stays.")){LS.del("sheet");LS.del("draftid:sheet");render()}};
 }
 
 function forgetStudent(msg){
@@ -1511,7 +1604,7 @@ READY=true;S.stack=[];
   }
   render();
   // the intro animation always plays by itself, even on phones set to reduce motion / battery saver
-  if(S.view==="welcome"&&window.ObgynieSplash) ObgynieSplash.play();
+  if(S.view==="welcome"&&window.ObgynieSplash) requestAnimationFrame(()=>requestAnimationFrame(()=>ObgynieSplash.play())); // start once the first screen is painted
 })();
 </script>
 </body>
