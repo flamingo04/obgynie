@@ -14,7 +14,7 @@ expect, information to prepare), during (to-do list, Medical Library with YouTub
 ## Files
 
 - `index.html` — the ENTIRE app (~500 KB): HTML + CSS + vanilla JS, no libraries, no build step. Edit it directly.
-  The logo, the genie mascot (`IMG.genie`, transparent WebP shown floating beside "Your 9-week rotation" on the schedule page, class `.genhead`/`.genie`) and 6 ultrasound images are inlined as base64 inside `const IMG`, which is why it is large.
+  The logo, the Kasr Al-Ainy seal (`IMG.kasr`, an alpha mask tinted by CSS `.kseal` in the welcome footer), the genie mascot (`IMG.genie`, transparent WebP shown floating beside "Your 9-week rotation" on the schedule page, class `.genhead`/`.genie`) and 6 ultrasound images are inlined as base64 inside `const IMG`, which is why it is large.
   Read it in parts (grep for a name, then read around the line); do not load it whole.
 - `tests/smoke_test.py` — headless Playwright test with a FAKE backend (no token or real data needed).
   Run `python tests/smoke_test.py` from the repo root after every change; it must print ALL CHECKS PASSED.
@@ -37,6 +37,7 @@ expect, information to prepare), during (to-do list, Medical Library with YouTub
 | `avEditor`, `avChosen`, `avatarSVG`, `AV` | Avatar designer, shown open at the top of the ID page (mandatory: `#go` refuses until Female/Male is picked, i.e. `LS "avatar"` exists) and on the schedule page via "Edit avatar" (`S.editAv`) |
 | `FROM_QR`, `boot()`, `forgetStudent` | Startup: a remembered student (`LS "student"`) is restored to the page in `LS "last"` on refresh; opening the QR link (`#t=` in the URL) shows the intro first with a "My schedule" button; the record is re-checked quietly and dropped if the ID or code is no longer valid. "Switch student ID" calls `forgetStudent()` |
 | `placeStart` | Lifts the splash on short/wide screens and centres Start in the gap between the artwork's lowest drawing (tagline, `0.40` × art height below centre) and the footer |
+| `XP`, `PK`, `sessionsFor`, `progress`, `progHTML`, `attHTML`, `xpCheck` | Progress card on the schedule page (level/XP bar + sessions-attended bar). Sessions = the student's 9 schedule cells (museum excluded), self-marked "I attended" on the activity page header (`data-att`, ticked cells get `.act.att`). XP: session 20, distinct correct answer 5 (dating questions max 5 per activity), case report ≥40 chars 15, feedback 10, to-do tick 2; 100 XP per level. Attendance/quiz/feedback/level keys are per student (`PK`, `obgynie:p:<id>:…`) |
 | `libHTML`, `vidsHTML` | Medical Library topics and video cards; click handler swaps a thumbnail for a `youtube-nocookie.com` iframe |
 | `naegele`, `calcHTML`, `genCalc` | EDD / gestational-age calculators used in quizzes |
 
@@ -95,14 +96,15 @@ The avatar is mandatory and designed before the ID (no "optional" toggle). The e
 (`202XXXXX`); never put a real student ID in code, docs or tests. A student stays signed in on their phone
 until "Switch student ID". The intro animation always autoplays on the welcome page, ignoring
 prefers-reduced-motion (`boot()` calls `ObgynieSplash.play()`), because many phones enable that setting via
-battery saver; tapping the splash replays it.
+battery saver; tapping the splash replays it. The welcome splash follows the theme: black in dark mode,
+cream `--bg` in light mode (CSS under "light-mode welcome": haze brightened, light pinks deepened).
 
 ## Open items
 
 - Clinician review of quiz questions and medical wording.
 - Gynecology topics lack page-referenced textbook notes (obstetric topics have them).
 - No videos yet for: obs reduced fetal movement; OR ovarian cystectomy; skill lab speculum, normal labor,
-  episiotomy, PV exam (42 videos in total as of Dec 2026).
+  episiotomy, PV exam (43 videos in total as of Dec 2026).
 - Confirm with the department: Sunday OR subgroup equals the Thursday obstetric-clinic subgroup every week
   (as printed); subgroup م1 has 20 students vs 22.
 - New QR/access code needed after 31 Jan 2027.

@@ -18,7 +18,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 # A made-up student. ID 00000001 exists in the fake backend; every other ID returns "not found".
 STU = {"id": "00000001", "name": "طالب تجريبي", "unit": "أ.د أحمد زكريا — 32 يمين", "grp": "ج", "subgroup": 3}
-EXPECTED_VIDEOS = {"or": 10, "er": 7, "gyn": 12, "obs": 12, "skill": 1}  # total 42
+EXPECTED_VIDEOS = {"or": 10, "er": 7, "gyn": 13, "obs": 12, "skill": 1}  # total 43
 SIZES = [("phone", 390, 800), ("small-phone", 360, 640), ("desktop", 1100, 900)]
 
 fails = []
@@ -57,6 +57,13 @@ async def run_size(browser, name, w, h):
     check(await pg.evaluate("document.querySelectorAll('#obgynie-splash .obg-star.obg-on').length") == 0, "intro animation plays automatically on load (reduce-motion phone)")
     await pg.wait_for_timeout(7500)
     check(await pg.evaluate("document.querySelectorAll('#obgynie-splash .obg-star.obg-on').length") == 18, "intro animation finishes by itself")
+    # The welcome page follows the theme: cream splash in light mode, black in dark mode; Kasr Al-Ainy seal in the footer
+    bg = "getComputedStyle(document.getElementById('obgynie-splash')).backgroundColor"
+    light_bg = await pg.evaluate(bg)
+    await pg.click("#themeBtn"); dark_bg = await pg.evaluate(bg); await pg.click("#themeBtn")
+    check(light_bg == "rgb(246, 237, 228)" and dark_bg == "rgb(0, 0, 0)", f"welcome splash: light {light_bg}, dark {dark_bg}")
+    check(await pg.evaluate("(()=>{const k=document.querySelector('.welcome .kseal');return !!k&&k.getBoundingClientRect().width>=40})()"),
+          "Kasr Al-Ainy seal is shown in the welcome footer")
     # Start is centred in the gap under the artwork
     await pg.evaluate("ObgynieSplash.finish()")
     await pg.wait_for_timeout(150)
@@ -89,6 +96,8 @@ async def run_size(browser, name, w, h):
     check(await pg.locator(".act").count() > 0, "schedule table shows activities")
     check(await pg.evaluate("(()=>{const g=document.querySelector('.genhead img.genie');return !!g&&g.complete&&g.naturalWidth>0&&g.getBoundingClientRect().width>=80})()"),
           "genie mascot is shown on the schedule page")
+    prog = await pg.inner_text(".prog")
+    check("Level 1" in prog and "0 / 9" in prog, "progress card: level 1, 0 of 9 sessions attended")
     await pg.screenshot(path=str(OUT / f"{name}-schedule.png"), full_page=True)
 
     # Refresh keeps the student on their schedule (no splash, no ID page)
@@ -104,7 +113,13 @@ async def run_size(browser, name, w, h):
     await pg.locator('[data-act="obs"]').first.click()
     await pg.reload(); await pg.wait_for_selector('[data-sec="s1-obs"]', timeout=5000)
     check(True, "refresh inside an activity stays on that activity")
+    # Mark the session as attended: tick on the schedule, progress bar and XP update
+    await pg.locator("[data-att]").first.click()
+    check("Attended" in await pg.locator("[data-att]").first.inner_text(), "activity page: session marked as attended")
     await pg.click("#backBtn"); await pg.wait_for_selector("table.sched")
+    prog = await pg.inner_text(".prog")
+    check("1 / 9" in prog and "20 XP" in prog and await pg.locator(".act.att").count() == 1,
+          "schedule: attended session ticked, 1 / 9 sessions, 20 XP")
 
     # Every clickable activity opens its three parts; libraries show the expected videos
     for act in ["ct", "obs", "gyn", "skill", "us", "or", "er"]:
@@ -160,4 +175,5 @@ async def main():
     print(f"\n{'ALL CHECKS PASSED' if not fails else str(len(fails)) + ' CHECK(S) FAILED'} — screenshots in tests/out/")
     sys.exit(1 if fails else 0)
 
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())
