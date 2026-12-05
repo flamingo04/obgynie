@@ -37,7 +37,13 @@ h1,h2,h3{margin:.2em 0}
 .center{text-align:center}
 .welcome{display:flex;flex-direction:column;align-items:center;gap:18px;padding-top:18px}
 .logo{width:min(560px,94%);border-radius:26px;box-shadow:0 0 60px rgba(217,138,163,.35);overflow:hidden}
-#obgynie-splash.obg-inline{border-radius:26px}
+body.onwelcome{background:#000;color:#e9d9df}
+body.onwelcome .top{background:transparent;border-bottom-color:transparent;backdrop-filter:none}
+body.onwelcome .note{color:#b79aa6}
+.welcome{min-height:calc(100dvh - 130px);justify-content:center;padding-top:0;gap:6px}
+#splashSlot{position:relative;width:min(760px,100%);height:calc(min(760px,100vw - 28px) / 1.5 + 150px)}
+#obgynie-splash.obg-inline{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent),linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent),linear-gradient(to right,transparent,#000 8%,#000 92%,transparent);mask-composite:intersect}
+#splashSlot .btn{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;box-shadow:0 6px 24px rgba(0,0,0,.5)}
 .tag{max-width:520px;color:var(--muted)}
 input[type=text],input[type=date],input[type=number],textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px}
 textarea{min-height:110px;resize:vertical}
@@ -851,9 +857,8 @@ function renderTop(){
 /* ---------- VIEWS ---------- */
 function vWelcome(){
   return `<div class="welcome center">
-    <div id="splashSlot" class="logo"></div>
-    <p class="tag">Your OBGYN rotation guide – where to go, what to do, and when to be there.<br><span class="note">Kasr Al-Ainy · Faculty of Medicine, Cairo University</span></p>
-    <button class="btn" id="start">Start ✨</button>
+    <div id="splashSlot"><button class="btn" id="start">Start ✨</button></div>
+    <p class="note">Kasr Al-Ainy · Faculty of Medicine, Cairo University</p>
     ${token()?"":`<p class="note">Please open this app by scanning the QR code from your department.</p>`}
   </div>`;
 }
@@ -1109,13 +1114,15 @@ function render(){
   renderTop();
   const app=$("#app");
   app.innerHTML=S.view==="welcome"?vWelcome():S.view==="id"?vId():S.view==="schedule"?vSchedule():S.view==="activity"?vActivity():S.view==="sheet"?vSheet():"";
+  document.body.classList.toggle("onwelcome",S.view==="welcome");
   const slot=$("#splashSlot"),sp=document.getElementById("obgynie-splash");
-  if(slot&&sp)slot.appendChild(sp);
+  if(slot&&sp)slot.insertBefore(sp,slot.firstChild);
   bind();
 }
 function bind(){
   const app=$("#app");
-  const st=$("#start"); if(st) st.onclick=()=>go(S.student?"schedule":"id");
+  const st=$("#start"); if(st) st.onclick=(e)=>{e.stopPropagation();go(S.student?"schedule":"id")};
+  const spl=document.getElementById("obgynie-splash"); if(spl) spl.onclick=()=>window.ObgynieSplash&&ObgynieSplash.play();
   const goBtn=$("#go");
   if(goBtn){
     const doLookup=async()=>{
