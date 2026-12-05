@@ -14,7 +14,7 @@ expect, information to prepare), during (to-do list, Medical Library with YouTub
 ## Files
 
 - `index.html` — the ENTIRE app (~500 KB): HTML + CSS + vanilla JS, no libraries, no build step. Edit it directly.
-  The logo and 6 ultrasound images are inlined as base64 inside `const IMG`, which is why it is large.
+  The logo, the genie mascot (`IMG.genie`, transparent WebP shown floating beside "Your 9-week rotation" on the schedule page, class `.genhead`/`.genie`) and 6 ultrasound images are inlined as base64 inside `const IMG`, which is why it is large.
   Read it in parts (grep for a name, then read around the line); do not load it whole.
 - `tests/smoke_test.py` — headless Playwright test with a FAKE backend (no token or real data needed).
   Run `python tests/smoke_test.py` from the repo root after every change; it must print ALL CHECKS PASSED.

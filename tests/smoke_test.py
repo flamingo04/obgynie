@@ -87,6 +87,8 @@ async def run_size(browser, name, w, h):
     check("couldn't find" in (await pg.inner_text(".err")), "wrong ID shows the not-found message")
     await pg.fill("#uid", STU["id"]); await pg.click("#go"); await pg.wait_for_selector("table.sched")
     check(await pg.locator(".act").count() > 0, "schedule table shows activities")
+    check(await pg.evaluate("(()=>{const g=document.querySelector('.genhead img.genie');return !!g&&g.complete&&g.naturalWidth>0&&g.getBoundingClientRect().width>=80})()"),
+          "genie mascot is shown on the schedule page")
     await pg.screenshot(path=str(OUT / f"{name}-schedule.png"), full_page=True)
 
     # Refresh keeps the student on their schedule (no splash, no ID page)
