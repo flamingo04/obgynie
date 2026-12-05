@@ -100,10 +100,10 @@ battery saver; tapping the splash replays it.
 
 - Clinician review of quiz questions and medical wording.
 - Gynecology topics lack page-referenced textbook notes (obstetric topics have them).
-- No videos yet for: ER preterm labor/PPROM and threatened/incomplete/septic abortion; gyn vaginitis/PID;
-  obs reduced fetal movement; skill lab speculum, normal labor, episiotomy, PV exam.
+- No videos yet for: obs reduced fetal movement; skill lab speculum, normal labor, episiotomy, PV exam
+  (46 videos in total as of Dec 2026).
 - Second placental-abruption video is from a US personal-injury law firm's channel; replace if preferred.
-- Tubal ligation, laparoscopic ovarian cystectomy and hysteroscopy videos block embedding (`ne`); swap if possible.
+- Tubal ligation, laparoscopic ovarian cystectomy and hysteroscopy each have one video that blocks embedding (`ne`, still blocked when rechecked Dec 2026); tubal ligation and hysteroscopy now also have an embeddable video listed first, ovarian cystectomy has only the blocked one.
 - Confirm with the department: Sunday OR subgroup equals the Thursday obstetric-clinic subgroup every week
   (as printed); subgroup م1 has 20 students vs 22.
 - New QR/access code needed after 31 Jan 2027.

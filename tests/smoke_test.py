@@ -18,7 +18,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 # A made-up student. ID 00000001 exists in the fake backend; every other ID returns "not found".
 STU = {"id": "00000001", "name": "طالب تجريبي", "unit": "أ.د أحمد زكريا — 32 يمين", "grp": "ج", "subgroup": 3}
-EXPECTED_VIDEOS = {"or": 11, "er": 5, "gyn": 7, "obs": 12, "skill": 1}  # total 36
+EXPECTED_VIDEOS = {"or": 13, "er": 7, "gyn": 12, "obs": 13, "skill": 1}  # total 46
 SIZES = [("phone", 390, 800), ("small-phone", 360, 640), ("desktop", 1100, 900)]
 
 fails = []
