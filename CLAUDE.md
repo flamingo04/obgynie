@@ -90,6 +90,7 @@ the full-screen animated splash (tap splash = replay, Start overlaid), sun/moon 
 male/female avatar choice, Back button. Feedback is anonymous with no email anywhere. Poster colours:
 light `--primary:#a35168; --navy:#2e4f70; --bg:#f6ede4`, dark `--bg:#1a1217; --primary:#d98aa3`.
 Library videos fill the screen width (edge to edge on phones); Shorts are as wide as fits the screen height.
+Only embeddable videos are used: the owner removed every video that blocks embedding (Dec 2026), so don't add `ne` videos.
 The avatar is mandatory and designed before the ID (no "optional" toggle). The example ID is anonymous
 (`202XXXXX`); never put a real student ID in code, docs or tests. A student stays signed in on their phone
 until "Switch student ID". The intro animation always autoplays on the welcome page, ignoring
@@ -100,10 +101,8 @@ battery saver; tapping the splash replays it.
 
 - Clinician review of quiz questions and medical wording.
 - Gynecology topics lack page-referenced textbook notes (obstetric topics have them).
-- No videos yet for: obs reduced fetal movement; skill lab speculum, normal labor, episiotomy, PV exam
-  (46 videos in total as of Dec 2026).
-- Second placental-abruption video is from a US personal-injury law firm's channel; replace if preferred.
-- Tubal ligation, laparoscopic ovarian cystectomy and hysteroscopy each have one video that blocks embedding (`ne`, still blocked when rechecked Dec 2026); tubal ligation and hysteroscopy now also have an embeddable video listed first, ovarian cystectomy has only the blocked one.
+- No videos yet for: obs reduced fetal movement; OR ovarian cystectomy; skill lab speculum, normal labor,
+  episiotomy, PV exam (42 videos in total as of Dec 2026).
 - Confirm with the department: Sunday OR subgroup equals the Thursday obstetric-clinic subgroup every week
   (as printed); subgroup م1 has 20 students vs 22.
 - New QR/access code needed after 31 Jan 2027.
