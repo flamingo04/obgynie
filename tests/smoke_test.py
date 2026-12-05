@@ -121,6 +121,26 @@ async def run_size(browser, name, w, h):
     check("1 / 9" in prog and "20 XP" in prog and await pg.locator(".act.att").count() == 1,
           "schedule: attended session ticked, 1 / 9 sessions, 20 XP")
 
+    # Case report: XP once it has 40+ characters, and Save as PDF downloads a real PDF made on the device
+    if name == "phone":
+        await pg.locator('[data-act="obs"]').first.click()
+        await pg.click('[data-sec="s2-obs"] .hd'); await pg.locator(".sh", has_text="Case report").first.click()
+        await pg.click('[data-case="obs"]')
+        await pg.fill("#casetxt", "A 30-year-old G3P2 at 36 weeks with reduced fetal movements since yesterday.")
+        await pg.dispatch_event("#casetxt", "input")
+        check("earned" in await pg.inner_text("#casehint"), "case report of 40+ characters earns XP")
+        async with pg.expect_download() as dl:
+            await pg.click("#casepdf")
+        pdf = await (await dl.value).path()
+        head = open(pdf, "rb").read(5)
+        check(head == b"%PDF-", f"Save as PDF downloads a PDF file ({(await dl.value).suggested_filename})")
+        await pg.click("#viewsheet"); await pg.wait_for_selector("#sheetpdf")
+        labels = [t.strip().lower() for t in await pg.locator(".sheet label").all_inner_texts()]
+        check(not any(l == "name" or l.endswith("– name") for l in labels), "clinical sheet has no patient or husband name field")
+        check(await pg.locator("#sheetprint").count() == 1 and await pg.locator("#sheetpdf").count() == 1, "clinical sheet has separate Print and Save as PDF buttons")
+        await pg.click("#backBtn"); await pg.click("#backBtn"); await pg.wait_for_selector("table.sched")
+        await pg.evaluate("S.open={}")
+
     # Every clickable activity opens its three parts; libraries show the expected videos
     for act in ["ct", "obs", "gyn", "skill", "us", "or", "er"]:
         await pg.locator(f'[data-act="{act}"]').first.click()

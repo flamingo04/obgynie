@@ -37,8 +37,9 @@ expect, information to prepare), during (to-do list, Medical Library with YouTub
 | `avEditor`, `avChosen`, `avatarSVG`, `AV` | Avatar designer, shown open at the top of the ID page (mandatory: `#go` refuses until Female/Male is picked, i.e. `LS "avatar"` exists) and on the schedule page via "Edit avatar" (`S.editAv`) |
 | `FROM_QR`, `boot()`, `forgetStudent` | Startup: a remembered student (`LS "student"`) is restored to the page in `LS "last"` on refresh; opening the QR link (`#t=` in the URL) shows the intro first with a "My schedule" button; the record is re-checked quietly and dropped if the ID or code is no longer valid. "Switch student ID" calls `forgetStudent()` |
 | `placeStart` | Lifts the splash on short/wide screens and centres Start in the gap between the artwork's lowest drawing (tagline, `0.40` × art height below centre) and the footer |
-| `XP`, `PK`, `sessionsFor`, `progress`, `progHTML`, `attHTML`, `xpCheck` | Progress card on the schedule page (level/XP bar + sessions-attended bar). Sessions = the student's 9 schedule cells (museum excluded), self-marked "I attended" on the activity page header (`data-att`, ticked cells get `.act.att`). XP: session 20, distinct correct answer 5 (dating questions max 5 per activity), case report ≥40 chars 15, feedback 10, to-do tick 2; 100 XP per level. Attendance/quiz/feedback/level keys are per student (`PK`, `obgynie:p:<id>:…`) |
+| `XP`, `PK`, `sessionsFor`, `progress`, `progHTML`, `attHTML`, `xpCheck` | Progress card on the schedule page (level/XP bar + sessions-attended bar). Sessions = the student's 9 schedule cells (museum excluded), self-marked "I attended" on the activity page header (`data-att`, ticked cells get `.act.att`). XP: session 20, distinct correct answer 5 (dating questions max 5 per activity), case report ≥40 chars 15 per activity (`caseCounted`, live hint `#casehint`), clinical sheet ≥5 filled fields 15 (`sheetCounted`), feedback 10, to-do tick 2; 100 XP per level. Attendance/quiz/feedback/level keys are per student (`PK`, `obgynie:p:<id>:…`) |
 | `libHTML`, `vidsHTML` | Medical Library topics and video cards; click handler swaps a thumbnail for a `youtube-nocookie.com` iframe |
+| `caseBlocks`, `sheetBlocks`, `printBlocks`, `savePDF`, `pdfFromJpegs` | Case report and clinical sheet export. Print writes the document into `#printzone` (only that prints, `body.pz`). Save as PDF draws A4 pages on canvas (Arabic works), turns each into a JPEG and assembles the PDF by hand, then downloads it; nothing leaves the device |
 | `naegele`, `calcHTML`, `genCalc` | EDD / gestational-age calculators used in quizzes |
 
 Video entry format: `{"id":"zBBal0ldA-Q","t":"Title","by":"Channel"}`; add `"s":1` for a Short (9:16 frame),
@@ -97,7 +98,11 @@ The avatar is mandatory and designed before the ID (no "optional" toggle). The e
 until "Switch student ID". The intro animation always autoplays on the welcome page, ignoring
 prefers-reduced-motion (`boot()` calls `ObgynieSplash.play()`), because many phones enable that setting via
 battery saver; tapping the splash replays it. The welcome splash follows the theme: black in dark mode,
-cream `--bg` in light mode (CSS under "light-mode welcome": haze brightened, light pinks deepened).
+cream `--bg` in light mode (CSS under "light-mode welcome": haze and glow use `mix-blend-mode:multiply` so they only tint
+the cream, light pinks deepened). The traced genie had no fill below the coat; `#obg-tailfill` (gradients `obg-tailg`,
+`obg-tails`) draws the pink lower body and tail behind the outlines, matching the owner's drawing.
+The clinical sheet has no patient or husband name fields (privacy): they are type `"x"` in `SHEET` so stored field
+numbers stay stable, and any old saved names are deleted when the sheet opens.
 
 ## Open items
 
