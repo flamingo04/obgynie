@@ -133,6 +133,16 @@ ul.todo input{width:20px;height:20px;margin-top:3px;accent-color:var(--primary)}
 .av-opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
 .sw{width:30px;height:30px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0}
 .sw.on{border-color:var(--primary)}
+.idbox h2{margin:4px 0 0;font-size:1.12em}
+.aved{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:start}
+.avprev svg,.avq{width:104px;height:104px;border-radius:50%;background:var(--chip);display:block}
+.avq{display:grid;place-items:center;font-size:44px;font-weight:700;color:var(--muted);border:2px dashed var(--line)}
+.aved .av-opts{margin:4px 0 8px}
+.aved #nick{width:100%;box-sizing:border-box}
+@media (max-width:440px){.aved{grid-template-columns:1fr;justify-items:center}.avctl{width:100%}.aved .av-opts{justify-content:center}.aved label.note{display:block;text-align:center}}
+.avbox{display:flex;flex-direction:column;align-items:center;gap:8px}
+.avbtn{all:unset;cursor:pointer;border-radius:50%}
+.avbtn:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:50;font-size:14px}
 @media print{.top,.btn,.no-print{display:none!important}body{background:#fff;color:#000}}
 </style>
@@ -572,9 +582,10 @@ function setTheme(t){document.documentElement.dataset.theme=t;LS.set("theme",t);
 setTheme(LS.get("theme",matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
 
 /* ---------- TOKEN (from QR link: #t=...) ---------- */
-(function(){
+const FROM_QR=(function(){
   const m=location.hash.match(/[#&]t=([A-Za-z0-9_-]{20,200})/);
   if(m){LS.set("token",m[1]);history.replaceState(null,"",location.pathname+location.search)}
+  return !!m;
 })();
 const token=()=>LS.get("token",null);
 
@@ -869,6 +880,24 @@ function avatarSVG(a){
   return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${body}${f&&a.hijab?hair+head.replace('<circle','<circle opacity="0"'):head+hair}${face}</svg>`;
 }
 
+const avChosen=()=>LS.get("avatar",null)!==null;   // a student must design an avatar before seeing a schedule
+function avEditor(){
+  const a=AV(), ok=avChosen(), hij=a.gender==="f"&&a.hijab;
+  const sw=(arr,key,label)=>arr.map(c=>`<button class="sw ${a[key]===c?"on":""}" data-k="${key}" data-v="${c}" style="background:${c}" aria-label="${label} colour"></button>`).join("");
+  return `<div class="aved">
+    <div class="avprev">${ok?avatarSVG(a):`<div class="avq" aria-hidden="true">?</div>`}</div>
+    <div class="avctl">
+      <div class="av-opts"><button class="btn small ${ok&&a.gender==="f"?"":"ghost"}" data-g="f">👩 Female</button><button class="btn small ${ok&&a.gender==="m"?"":"ghost"}" data-g="m">👨 Male</button></div>
+      ${ok?`<div class="av-opts"><span class="note">Skin</span>${sw(["#f3d2b8","#e9b99a","#d29a74","#a8714f","#7a4b33"],"skin","Skin")}</div>
+      <div class="av-opts"><span class="note">${hij?"Hijab":"Hair"}</span>${sw(hij?["#a35168","#2e4f70","#6e8374","#3b2a26","#f3dad5"]:["#3b2a26","#1f1717","#6b4a2f","#b07a3a","#8a8a8a"],hij?"scrubs":"hair",hij?"Hijab":"Hair")}</div>
+      ${a.gender==="f"?`<label class="note"><input type="checkbox" id="hijab" ${a.hijab?"checked":""}> Hijab</label>`:""}
+      <div class="av-opts"><span class="note">Scrubs</span>${sw(["#a35168","#2e4f70","#6e8374","#b0414f","#5a6f93"],"scrubs","Scrubs")}</div>
+      <input id="nick" type="text" placeholder="Display nickname (optional)" maxlength="20" value="${esc(a.nick)}">`
+      :`<p class="note">Pick one to start designing your avatar.</p>`}
+    </div>
+  </div>`;
+}
+
 /* ---------- RENDER: TOP BAR ---------- */
 function renderTop(){
   const t=$("#top"); if(!t) return;
@@ -885,28 +914,20 @@ function renderTop(){
 /* ---------- VIEWS ---------- */
 function vWelcome(){
   return `<div class="welcome center">
-    <button class="btn" id="start">Start ✨</button>
+    <button class="btn" id="start">${S.student?"My schedule ✨":"Start ✨"}</button>
     <div class="foot"><p class="note">Kasr Al-Ainy · Faculty of Medicine, Cairo University</p>
     ${token()?"":`<p class="note">Please open this app by scanning the QR code from your department.</p>`}</div>
   </div>`;
 }
 function vId(){
-  const a=AV();
-  const sw=(arr,key)=>arr.map(c=>`<button class="sw ${a[key]===c?"on":""}" data-k="${key}" data-v="${c}" style="background:${c}" aria-label="${key}"></button>`).join("");
+  const v=S.uid!=null?S.uid:(LS.get("id","")||"");
   return `<div class="idbox card">
-    <h2>Enter your University ID</h2>
-    <input id="uid" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 20230672" maxlength="12">
+    <h2>1 · Design your avatar</h2>
+    ${avEditor()}
+    <h2>2 · Enter your University ID</h2>
+    <input id="uid" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 202XXXXX" maxlength="12" value="${esc(v)}">
     ${S.err?`<div class="err">${esc(S.err)}</div>`:""}
     <button class="btn" id="go" ${S.busy?"disabled":""}>${S.busy?"Looking up…":"Show my schedule"}</button>
-    <details><summary>Customize my character (optional)</summary>
-      <div class="av-opts"><div id="avprev" style="width:96px">${avatarSVG(a)}</div>
-        <div><button class="btn small ${a.gender==="f"?"":"ghost"}" data-g="f">Female</button> <button class="btn small ${a.gender==="m"?"":"ghost"}" data-g="m">Male</button></div></div>
-      <div class="av-opts"><span class="note">Skin</span>${sw(["#f3d2b8","#e9b99a","#d29a74","#a8714f","#7a4b33"],"skin")}</div>
-      <div class="av-opts"><span class="note">${a.gender==="f"&&a.hijab?"Hijab":"Hair"}</span>${sw(a.gender==="f"&&a.hijab?["#a35168","#2e4f70","#6e8374","#3b2a26","#f3dad5"]:["#3b2a26","#1f1717","#6b4a2f","#b07a3a","#8a8a8a"],a.gender==="f"&&a.hijab?"scrubs":"hair")}</div>
-      ${a.gender==="f"?`<label class="note"><input type="checkbox" id="hijab" ${a.hijab?"checked":""}> Hijab</label>`:""}
-      <div class="av-opts"><span class="note">Scrubs</span>${sw(["#a35168","#2e4f70","#6e8374","#b0414f","#5a6f93"],"scrubs")}</div>
-      <input id="nick" type="text" placeholder="Display nickname (optional)" maxlength="20" value="${esc(a.nick)}">
-    </details>
     <p class="note">Your name, group and schedule come from the department's records and are only shown to you.</p>
   </div>`;
 }
@@ -929,7 +950,8 @@ function vSchedule(){
   }
   const legend=Object.entries(ACTS).map(([id,A])=>`<span style="background:${A.color}">${A.icon} ${A.en}</span>`).join("");
   return `<div class="card profile">
-      <div>${avatarSVG(AV())}</div>
+      <div class="avbox"><button class="avbtn" id="editav" aria-label="Edit my avatar">${avatarSVG(AV())}</button>
+        <button class="btn ghost small" id="editav2">✏️ ${S.editAv?"Close editor":"Edit avatar"}</button></div>
       <div><h2 class="ar" style="margin:0">${esc(st.name)}</h2>
       <div>${AV().nick?`<span class="nick">aka ${esc(AV().nick)}</span><br>`:""}
         <span class="pill"><b>ID</b> ${esc(st.id)}</span>
@@ -938,6 +960,7 @@ function vSchedule(){
         <span class="pill"><b>Subgroup</b> <span class="ar">م${st.subgroup}</span></span>
         <span class="pill"><b>Time</b> ${TIMES[st.grp]||"—"}</span></div></div>
     </div>
+    ${S.editAv?`<div class="card idbox" style="max-width:none"><h3 style="margin:0">Edit my avatar</h3>${avEditor()}<button class="btn small" id="avdone">Done</button></div>`:""}
     <h3 style="margin-top:18px">Your 9-week rotation</h3>
     <p class="note">Tap an activity to see what to prepare, what to do and what to do after.</p>
     <div class="tablewrap"><table class="sched"><thead><tr><th>Week</th>${DAYS.map(d=>`<th>${d.en}<br><span class="ar" style="font-weight:500">${d.ar}</span></th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
@@ -1161,6 +1184,7 @@ function render(){
   renderTop();
   const app=$("#app");
   app.innerHTML=S.view==="welcome"?vWelcome():S.view==="id"?vId():S.view==="schedule"?vSchedule():S.view==="activity"?vActivity():S.view==="sheet"?vSheet():"";
+  if(S.student&&["schedule","activity","sheet"].includes(S.view)) LS.set("last",{view:S.view,act:S.act});
   const onW=S.view==="welcome";
   document.body.classList.toggle("onwelcome",onW);
   if(SPLASH){
@@ -1191,12 +1215,14 @@ function bind(){
   if(goBtn){
     const doLookup=async()=>{
       const id=$("#uid").value.replace(/\D/g,"");
+      S.uid=$("#uid").value;
+      if(!avChosen()){S.err="Please design your avatar first: pick Female or Male above.";return render()}
       if(!id){S.err="Please type your university ID.";return render()}
       if(!token()){S.err="This link is missing its access code. Please scan the department's QR code again.";return render()}
       S.busy=true;S.err=null;render();
       try{
         const r=await api("lookup",{id});
-        S.student=r.student;LS.set("id",id);S.busy=false;
+        S.student=r.student;LS.set("id",id);LS.set("student",r.student);S.busy=false;S.uid=null;
         S.stack=S.stack.filter(x=>x.view!=="id");S.view="schedule";render();
       }catch(e){
         S.busy=false;
@@ -1209,16 +1235,17 @@ function bind(){
     };
     goBtn.onclick=doLookup;
     $("#uid").addEventListener("keydown",e=>{if(e.key==="Enter")doLookup()});
-    $("#uid").value=LS.get("id","")||"";
-    $("#uid").focus();
-    app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{const a=AV();a.gender=b.dataset.g;LS.set("avatar",a);keepId();});
-    app.querySelectorAll(".sw").forEach(b=>b.onclick=()=>{const a=AV();a[b.dataset.k]=b.dataset.v;LS.set("avatar",a);keepId();});
-    const hj=$("#hijab"); if(hj) hj.onchange=()=>{const a=AV();a.hijab=hj.checked;LS.set("avatar",a);keepId();};
-    $("#nick").oninput=e=>{const a=AV();a.nick=e.target.value;LS.set("avatar",a)};
-    function keepId(){const v=$("#uid").value;const open=app.querySelector("details").open;render();$("#uid").value=v;app.querySelector("details").open=open}
+    $("#uid").addEventListener("input",e=>{S.uid=e.target.value});
   }
+  // avatar editor (ID page and schedule page)
+  app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{const a=AV();a.gender=b.dataset.g;LS.set("avatar",a);if(S.err&&/avatar/.test(S.err))S.err=null;render();});
+  app.querySelectorAll(".sw").forEach(b=>b.onclick=()=>{const a=AV();a[b.dataset.k]=b.dataset.v;LS.set("avatar",a);render();});
+  const hj=$("#hijab"); if(hj) hj.onchange=()=>{const a=AV();a.hijab=hj.checked;LS.set("avatar",a);render();};
+  const nk=$("#nick"); if(nk) nk.oninput=e=>{const a=AV();a.nick=e.target.value;LS.set("avatar",a);renderTop()};
+  ["editav","editav2"].forEach(i=>{const b=$("#"+i);if(b)b.onclick=()=>{S.editAv=!S.editAv;render()}});
+  const ad=$("#avdone"); if(ad) ad.onclick=()=>{S.editAv=false;render()};
   app.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>go("activity",{act:b.dataset.act}));
-  const sw=$("#switch"); if(sw) sw.onclick=()=>{S.student=null;S.stack=[{view:"welcome"}];S.view="id";render()};
+  const sw=$("#switch"); if(sw) sw.onclick=()=>forgetStudent();
   app.querySelectorAll("[data-sec]").forEach(s=>s.querySelector(".hd").onclick=()=>{const k=s.dataset.sec;S.open[k]=!S.open[k];render()});
   app.querySelectorAll("[data-sub]").forEach(s=>s.querySelector(".sh").onclick=()=>{const k=s.dataset.sub;S.open[k]=!S.open[k];render()});
   app.querySelectorAll("[data-todo]").forEach(c=>c.onchange=()=>{const [a,i]=c.dataset.todo.split("|");const d=LS.get("todo:"+a,{});d[i]=c.checked;LS.set("todo:"+a,d);c.nextElementSibling.classList.toggle("done",c.checked)});
@@ -1249,7 +1276,34 @@ function bind(){
   const cl=$("#clearsheet"); if(cl) cl.onclick=()=>{if(confirm("Clear the whole clinical sheet?")){LS.del("sheet");render()}};
 }
 
-READY=true;S.stack=[];render();
+function forgetStudent(msg){
+  S.student=null;S.uid="";S.editAv=false;S.err=msg||null;
+  ["student","last","id"].forEach(k=>LS.del(k));
+  S.stack=[{view:"welcome"}];S.view="id";S.act=null;render();scrollTo(0,0);
+}
+READY=true;S.stack=[];
+(function boot(){
+  const saved=LS.get("student",null);
+  if(saved&&saved.id&&token()){
+    S.student=saved;
+    if(!FROM_QR){   // a refresh or reopened tab: go back to where the student was
+      const l=LS.get("last",{view:"schedule"})||{view:"schedule"};
+      S.stack=[{view:"welcome"}];S.view="schedule";
+      if(l.view==="activity"&&ACTS[l.act]&&!ACTS[l.act].off){S.stack.push({view:"schedule",act:null});S.view="activity";S.act=l.act}
+      else if(l.view==="sheet"){S.stack.push({view:"schedule",act:null});S.view="sheet"}
+    }
+    // refresh the record quietly; drop it only if the ID or the access code is no longer valid
+    api("lookup",{id:saved.id}).then(r=>{
+      if(JSON.stringify(r.student)!==JSON.stringify(S.student)){S.student=r.student;LS.set("student",r.student);if(S.view==="schedule")render();else renderTop()}
+    }).catch(e=>{
+      if(e.code==="not_found") forgetStudent("We couldn't find your saved ID any more. Please enter it again.");
+      else if(e.code==="unauthorized") forgetStudent("This access code is invalid or has expired. Please scan the department's QR code again.");
+    });
+  }
+  render();
+  // the intro animation always plays by itself, even on phones set to reduce motion / battery saver
+  if(S.view==="welcome"&&window.ObgynieSplash) ObgynieSplash.play();
+})();
 </script>
 </body>
 </html>

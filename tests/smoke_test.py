@@ -40,7 +40,8 @@ async def fake_api(route):
 
 async def run_size(browser, name, w, h):
     print(f"\n[{name} {w}x{h}]")
-    ctx = await browser.new_context(viewport={"width": w, "height": h})
+    # reduced_motion="reduce" mimics phones with Reduce motion / battery saver: the intro must still play by itself
+    ctx = await browser.new_context(viewport={"width": w, "height": h}, reduced_motion="reduce")
     pg = await ctx.new_page()
     errors = []
     pg.on("pageerror", lambda e: errors.append(str(e)))
@@ -49,8 +50,14 @@ async def run_size(browser, name, w, h):
         body='<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360"><rect width="480" height="360" fill="#556"/></svg>'))
     await pg.route("https://www.youtube-nocookie.com/**", lambda r: r.fulfill(status=200, content_type="text/html", body="<body></body>"))
 
-    # Welcome: full-screen splash, Start centred in the gap under the artwork
+    # Welcome: the intro animation starts by itself (no tap), even with reduced motion
     await pg.goto(URL)
+    # the stars only switch on at the end of the animation, so: none at 0.6 s = still playing, all at 8 s = finished
+    await pg.wait_for_timeout(600)
+    check(await pg.evaluate("document.querySelectorAll('#obgynie-splash .obg-star.obg-on').length") == 0, "intro animation plays automatically on load (reduce-motion phone)")
+    await pg.wait_for_timeout(7500)
+    check(await pg.evaluate("document.querySelectorAll('#obgynie-splash .obg-star.obg-on').length") == 18, "intro animation finishes by itself")
+    # Start is centred in the gap under the artwork
     await pg.evaluate("ObgynieSplash.finish()")
     await pg.wait_for_timeout(150)
     await pg.screenshot(path=str(OUT / f"{name}-welcome.png"))
@@ -60,13 +67,42 @@ async def run_size(browser, name, w, h):
         return [Math.round(b.top - low), Math.round(f.top - b.bottom)]; })()""")
     check(abs(gap[0] - gap[1]) <= 3, f"Start centred under artwork (gap above {gap[0]}px, below {gap[1]}px)")
 
-    # Wrong ID, then a real one
+    # ID page: avatar designer first and mandatory; anonymous example ID
     await pg.click("#start")
+    check(await pg.get_attribute("#uid", "placeholder") == "e.g. 202XXXXX", "example ID is anonymous (202XXXXX)")
+    check(await pg.locator(".idbox .aved").count() == 1 and await pg.locator(".avq").count() == 1,
+          "avatar designer is open straight away, no avatar chosen yet")
+    h_avatar = await pg.evaluate("document.querySelector('.idbox .aved').getBoundingClientRect().top")
+    h_uid = await pg.evaluate("document.querySelector('#uid').getBoundingClientRect().top")
+    check(h_avatar < h_uid, "avatar designer sits above the ID box")
+    await pg.fill("#uid", STU["id"]); await pg.click("#go"); await pg.wait_for_selector(".err")
+    check("avatar" in (await pg.inner_text(".err")), "cannot continue without designing an avatar")
+    await pg.click('[data-g="f"]')
+    check(await pg.locator(".avprev svg").count() == 1 and await pg.input_value("#uid") == STU["id"],
+          "choosing Female draws the avatar and keeps the typed ID")
+    await pg.click('.sw[data-k="skin"] >> nth=3')
+    await pg.screenshot(path=str(OUT / f"{name}-id-page.png"), full_page=True)
+    # Wrong ID, then a real one
     await pg.fill("#uid", "123"); await pg.click("#go"); await pg.wait_for_selector(".err")
     check("couldn't find" in (await pg.inner_text(".err")), "wrong ID shows the not-found message")
     await pg.fill("#uid", STU["id"]); await pg.click("#go"); await pg.wait_for_selector("table.sched")
     check(await pg.locator(".act").count() > 0, "schedule table shows activities")
     await pg.screenshot(path=str(OUT / f"{name}-schedule.png"), full_page=True)
+
+    # Refresh keeps the student on their schedule (no splash, no ID page)
+    await pg.reload(); await pg.wait_for_selector("table.sched", timeout=5000)
+    check(await pg.evaluate("getComputedStyle(document.getElementById('obgynie-splash')).display") == "none",
+          "refresh stays on the schedule")
+    # Edit the avatar from the schedule page
+    before = await pg.inner_html("#top .who")
+    await pg.click("#editav2"); await pg.click('[data-g="m"]'); await pg.click("#avdone")
+    after = await pg.inner_html("#top .who")
+    check(before != after and await pg.locator(".aved").count() == 0, "avatar can be edited on the schedule page")
+    # Refresh inside an activity returns to that activity
+    await pg.locator('[data-act="obs"]').first.click()
+    await pg.reload(); await pg.wait_for_selector('[data-sec="s1-obs"]', timeout=5000)
+    check(True, "refresh inside an activity stays on that activity")
+    await pg.click("#backBtn"); await pg.wait_for_selector("table.sched")
 
     # Every clickable activity opens its three parts; libraries show the expected videos
     for act in ["ct", "obs", "gyn", "skill", "us", "or", "er"]:
@@ -89,6 +125,19 @@ async def run_size(browser, name, w, h):
                 await pg.locator(".vid").nth(1).scroll_into_view_if_needed()
                 await pg.screenshot(path=str(OUT / f"{name}-videos.png"))
         await pg.click("#backBtn")
+
+    # Opening the QR link again: intro plays, then one tap returns to the saved schedule
+    await pg.goto("about:blank"); await pg.goto(URL); await pg.wait_for_timeout(400)
+    playing = await pg.evaluate("document.querySelectorAll('#obgynie-splash .obg-star.obg-on').length") == 0
+    label = await pg.inner_text("#start")
+    check(playing and "schedule" in label, f"QR reopen plays the intro with a '{label}' button")
+    await pg.click("#start"); await pg.wait_for_selector("table.sched")
+    # Switch ID forgets the student; a refresh then starts from the beginning
+    await pg.click("#switch"); await pg.wait_for_selector("#uid")
+    check(await pg.input_value("#uid") == "", "Switch student ID clears the saved ID")
+    await pg.reload(); await pg.wait_for_selector("#start")
+    check(await pg.inner_text("#start") == "Start ✨", "after Switch ID, a refresh starts from the welcome page")
+    await pg.click("#start"); await pg.fill("#uid", STU["id"]); await pg.click("#go"); await pg.wait_for_selector("table.sched")
 
     # Back to the welcome page: the splash must come back
     for _ in range(5):  # press Back until we reach the welcome page

@@ -34,6 +34,8 @@ expect, information to prepare), during (to-do list, Medical Library with YouTub
 | `const Q=` | MCQ banks: obs, gyn, skill, or, er, usMachine, usScan |
 | `const SHEET`, `CLIN_NOTES`, `TERMS` | Fillable clinical sheet, clinical-training notes, patient vs medical terms |
 | `vWelcome`, `vId`, `vSchedule`, `vActivity`, `vSheet` | The screens; `render()` draws `S.view`; `go()` / `back()` navigate with `S.stack` |
+| `avEditor`, `avChosen`, `avatarSVG`, `AV` | Avatar designer, shown open at the top of the ID page (mandatory: `#go` refuses until Female/Male is picked, i.e. `LS "avatar"` exists) and on the schedule page via "Edit avatar" (`S.editAv`) |
+| `FROM_QR`, `boot()`, `forgetStudent` | Startup: a remembered student (`LS "student"`) is restored to the page in `LS "last"` on refresh; opening the QR link (`#t=` in the URL) shows the intro first with a "My schedule" button; the record is re-checked quietly and dropped if the ID or code is no longer valid. "Switch student ID" calls `forgetStudent()` |
 | `placeStart` | Lifts the splash on short/wide screens and centres Start in the gap between the artwork's lowest drawing (tagline, `0.40` × art height below centre) and the footer |
 | `libHTML`, `vidsHTML` | Medical Library topics and video cards; click handler swaps a thumbnail for a `youtube-nocookie.com` iframe |
 | `naegele`, `calcHTML`, `genCalc` | EDD / gestational-age calculators used in quizzes |
@@ -43,8 +45,8 @@ Video entry format: `{"id":"zBBal0ldA-Q","t":"Title","by":"Channel"}`; add `"s":
 video, check embeddability: `https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=<ID>`
 returns JSON if embeddable, `401 Unauthorized` if not.
 
-Per-device data (theme, avatar, to-do ticks, case text, clinical sheet, saved access code) lives in localStorage
-via `LS`; nothing typed by a student is sent to the server except anonymous feedback.
+Per-device data (theme, avatar, to-do ticks, case text, clinical sheet, saved access code, the student's own
+looked-up record `student`, last page `last`) lives in localStorage via `LS` (keys prefixed `obgynie:`); nothing typed by a student is sent to the server except anonymous feedback.
 
 ## Backend (Supabase)
 
@@ -88,6 +90,11 @@ the full-screen animated splash (tap splash = replay, Start overlaid), sun/moon 
 male/female avatar choice, Back button. Feedback is anonymous with no email anywhere. Poster colours:
 light `--primary:#a35168; --navy:#2e4f70; --bg:#f6ede4`, dark `--bg:#1a1217; --primary:#d98aa3`.
 Library videos fill the screen width (edge to edge on phones); Shorts are as wide as fits the screen height.
+The avatar is mandatory and designed before the ID (no "optional" toggle). The example ID is anonymous
+(`202XXXXX`); never put a real student ID in code, docs or tests. A student stays signed in on their phone
+until "Switch student ID". The intro animation always autoplays on the welcome page, ignoring
+prefers-reduced-motion (`boot()` calls `ObgynieSplash.play()`), because many phones enable that setting via
+battery saver; tapping the splash replays it.
 
 ## Open items
 
