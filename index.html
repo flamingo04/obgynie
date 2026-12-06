@@ -941,7 +941,7 @@ function go(view,extra={}){S.stack.push({view:S.view,act:S.act});Object.assign(S
 function back(){const p=S.stack.pop();if(!p)return;S.view=p.view;S.act=p.act;render();scrollTo(0,0)}
 
 /* ---------- AVATAR ---------- */
-const AV0={gender:"f",skin:"#e9b99a",hair:"#3b2a26",hijab:true,scrubs:"#a35168",nick:""};
+const AV0={gender:"f",skin:"#e9b99a",hair:"#3b2a26",hijab:true,niqab:false,scrubs:"#a35168",nick:""};
 const AV=()=>Object.assign({},AV0,LS.get("avatar",{}));
 function avatarSVG(a){
   const f=a.gender==="f";
@@ -950,9 +950,11 @@ function avatarSVG(a){
   if(f&&a.hijab) hair=`<path d="M60 20c-22 0-34 16-34 36 0 14 6 26 10 34h48c4-8 10-20 10-34 0-20-12-36-34-36z" fill="${a.scrubs}" opacity=".95"/><ellipse cx="60" cy="54" rx="21" ry="23" fill="${a.skin}"/>`;
   else if(f) hair=`<path d="M34 54c-4-24 10-38 26-38s30 14 26 38c-2 10-6 16-6 16V50c-8-4-16-12-18-18-4 10-14 16-22 18v20s-4-6-6-16z" fill="${a.hair}"/>`;
   else hair=`<path d="M36 50c-2-20 10-32 24-32s26 12 24 32c-6-8-10-14-12-16-8 6-24 6-36 16z" fill="${a.hair}"/>`;
-  const face=`<circle cx="52" cy="54" r="2.4" fill="#2b2024"/><circle cx="68" cy="54" r="2.4" fill="#2b2024"/><path d="M52 64q8 7 16 0" stroke="#a24b55" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  const niq=f&&a.hijab&&a.niqab;   // niqab: veil over the lower face + forehead band, leaving an eye strip
+  const veil=niq?`<path d="M37 45Q60 41 83 45L83 30L37 30Z" fill="${a.scrubs}"/><path d="M37 59.5Q60 62.5 83 59.5L83 72Q81 87 60 91Q39 87 37 72Z" fill="${a.scrubs}"/><path d="M40 60.5Q60 63.5 80 60.5M47 75Q60 79 73 75" stroke="#000" stroke-opacity=".14" stroke-width="1.2" fill="none" stroke-linecap="round"/>`:"";
+  const face=`<circle cx="52" cy="54" r="2.4" fill="#2b2024"/><circle cx="68" cy="54" r="2.4" fill="#2b2024"/>${niq?"":`<path d="M52 64q8 7 16 0" stroke="#a24b55" stroke-width="2.4" fill="none" stroke-linecap="round"/>`}`;
   const body=`<path d="M20 120c0-22 16-34 40-34s40 12 40 34z" fill="${a.scrubs}"/><path d="M48 88l12 16 12-16" fill="#fff" opacity=".9"/><path d="M44 92c0 16 6 22 16 22s16-6 16-22" stroke="#34495e" stroke-width="2.4" fill="none"/><circle cx="60" cy="116" r="3.4" fill="#34495e"/><rect x="76" y="100" width="12" height="9" rx="2" fill="#fff"/>`;
-  return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${body}${f&&a.hijab?hair+head.replace('<circle','<circle opacity="0"'):head+hair}${face}</svg>`;
+  return `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${body}${f&&a.hijab?hair+head.replace('<circle','<circle opacity="0"'):head+hair}${veil}${face}</svg>`;
 }
 
 const avChosen=()=>LS.get("avatar",null)!==null;   // a student must design an avatar before seeing a schedule
@@ -965,7 +967,7 @@ function avEditor(){
       <div class="av-opts"><button class="btn small ${ok&&a.gender==="f"?"":"ghost"}" data-g="f">👩 Female</button><button class="btn small ${ok&&a.gender==="m"?"":"ghost"}" data-g="m">👨 Male</button></div>
       ${ok?`<div class="av-opts"><span class="note">Skin</span>${sw(["#f3d2b8","#e9b99a","#d29a74","#a8714f","#7a4b33"],"skin","Skin")}</div>
       <div class="av-opts"><span class="note">${hij?"Hijab":"Hair"}</span>${sw(hij?["#a35168","#2e4f70","#6e8374","#3b2a26","#f3dad5"]:["#3b2a26","#1f1717","#6b4a2f","#b07a3a","#8a8a8a"],hij?"scrubs":"hair",hij?"Hijab":"Hair")}</div>
-      ${a.gender==="f"?`<label class="note"><input type="checkbox" id="hijab" ${a.hijab?"checked":""}> Hijab</label>`:""}
+      ${a.gender==="f"?`<div class="av-opts"><label class="note"><input type="checkbox" id="hijab" ${a.hijab?"checked":""}> Hijab</label>${a.hijab?`<label class="note"><input type="checkbox" id="niqab" ${a.niqab?"checked":""}> Niqab</label>`:""}</div>`:""}
       <div class="av-opts"><span class="note">Scrubs</span>${sw(["#a35168","#2e4f70","#6e8374","#b0414f","#5a6f93"],"scrubs","Scrubs")}</div>
       <input id="nick" type="text" placeholder="Display nickname (optional)" maxlength="20" value="${esc(a.nick)}">`
       :`<p class="note">Pick one to start designing your avatar.</p>`}
@@ -1515,7 +1517,8 @@ function bind(){
   // avatar editor (ID page and schedule page)
   app.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{const a=AV();a.gender=b.dataset.g;LS.set("avatar",a);if(S.err&&/avatar/.test(S.err))S.err=null;render();});
   app.querySelectorAll(".sw").forEach(b=>b.onclick=()=>{const a=AV();a[b.dataset.k]=b.dataset.v;LS.set("avatar",a);render();});
-  const hj=$("#hijab"); if(hj) hj.onchange=()=>{const a=AV();a.hijab=hj.checked;LS.set("avatar",a);render();};
+  const hj=$("#hijab"); if(hj) hj.onchange=()=>{const a=AV();a.hijab=hj.checked;if(!a.hijab)a.niqab=false;LS.set("avatar",a);render();};
+  const nq=$("#niqab"); if(nq) nq.onchange=()=>{const a=AV();a.niqab=nq.checked;LS.set("avatar",a);render();};
   const nk=$("#nick"); if(nk) nk.oninput=e=>{const a=AV();a.nick=e.target.value;LS.set("avatar",a);renderTop()};
   ["editav","editav2"].forEach(i=>{const b=$("#"+i);if(b)b.onclick=()=>{S.editAv=!S.editAv;render()}});
   const ad=$("#avdone"); if(ad) ad.onclick=()=>{S.editAv=false;render()};

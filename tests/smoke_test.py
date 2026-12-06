@@ -87,6 +87,11 @@ async def run_size(browser, name, w, h):
     await pg.click('[data-g="f"]')
     check(await pg.locator(".avprev svg").count() == 1 and await pg.input_value("#uid") == STU["id"],
           "choosing Female draws the avatar and keeps the typed ID")
+    mouth = "document.querySelectorAll('.avprev svg path[stroke=\"#a24b55\"]').length"
+    smile = await pg.evaluate(mouth)
+    await pg.check("#niqab"); niq = await pg.evaluate(mouth)
+    await pg.uncheck("#niqab")
+    check(smile == 1 and niq == 0 and await pg.locator("#niqab").count() == 1, "niqab option covers the lower face (shown with hijab)")
     await pg.click('.sw[data-k="skin"] >> nth=3')
     await pg.screenshot(path=str(OUT / f"{name}-id-page.png"), full_page=True)
     # Wrong ID, then a real one
